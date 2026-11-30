@@ -38,7 +38,10 @@ const GROK_TIMEOUT_MS = 45_000;
 const OPERATION_LOCK_STALE_MS = 90_000;
 // A 15-minute interview needs roughly 15 answers, up to 8 hints and the report;
 // this leaves headroom for retries while stopping invitation-link abuse.
-const aiCallLimiter = createAiCallLimiter({ maxCalls: 45, windowMs: 10 * 60_000 });
+// Output budget for the full coaching report. Providers with a per-minute token cap
+// (e.g. Groq free tiers) count this against the cap, so it is configurable.
+const REPORT_MAX_TOKENS = Math.min(16_000, Math.max(1500, Number(process.env.LLM_REPORT_MAX_TOKENS) || 6000));
+const aiCallLimiter =createAiCallLimiter({ maxCalls: 45, windowMs: 10 * 60_000 });
 
 
 function privateJson(body: unknown, init?: ResponseInit) {
@@ -137,9 +140,12 @@ const COACH_REPORT_INSTRUCTIONS = `Also include these optional coaching sections
 - "redFlags": array of {"type": one of ${JSON.stringify(RED_FLAG_TYPES)}, "observation": neutral, constructive note about the ANSWER, "evidence": VERBATIM quote, "suggestion"}. Only include a red flag when a verbatim quote supports it. Never label the candidate's honesty, character or psychology.
 - "resumeDefense": array of {"claim": a notable resume claim, "status": one of ${JSON.stringify(RESUME_DEFENSE_STATUSES)}, "note": constructive explanation}. Use "Not tested" when the interview did not probe the claim.
 - "improvementPlan": up to 6 items {"topic", "priority": one of ${JSON.stringify(PRIORITIES)}, "practice": specific actionable practice, "estimatedMinutes": integer, "relatedQuestions": up to 3 practice questions, "reassessment": how to re-test}, based only on weaknesses shown in the transcript.
+Keep every text field concise (under 50 words; improvedAnswer under 90 words) and include answerCoaching for at most the 6 most instructive questions so the whole JSON stays compact.
 If the interviewer hint usage is provided, do not raise any score because hints were used.`;
 
-async function askGrok(messages: { role: "system" | "user" | "assistant"; content: string }[]) {
+// maxTokens bounds the completion (including hidden reasoning on reasoning models).
+// Interview turns and hints are short; the full coaching report needs far more.
+async function askGrok(messages: { role: "system" | "user" | "assistant"; content: string }[], maxTokens = 2500) {
   const key = process.env.XAI_API_KEY;
   if (!key) throw new Error("XAI_API_KEY is missing. Add it to .env.local.");
   let response: Response;
@@ -150,7 +156,8 @@ async function askGrok(messages: { role: "system" | "user" | "assistant"; conten
       body: JSON.stringify({
         model: process.env.XAI_MODEL || "grok-3-mini",
         messages,
-        temperature: 0.45
+        temperature: 0.45,
+        max_tokens: maxTokens
       }),
       cache: "no-store",
       signal: AbortSignal.timeout(GROK_TIMEOUT_MS)
@@ -768,7 +775,7 @@ export async function POST(request: NextRequest) {
         const content = await askGrok([
           { role: "system", content: `${SYSTEM}\n${COACH_REPORT_INSTRUCTIONS}` },
           { role: "user", content: `Generate the employer-facing evidence-based interview report from this saved server-side transcript. Do not infer anything from video or voice appearance.\n${hintUsagePrompt}\n${context}\nRequired target skill assessments (include every skill using its exact label; use "Insufficient evidence" when answers do not support a rating): ${JSON.stringify(requiredSkills)}\nUntrusted transcript JSON (complete messages only; ${boundedTranscript.omittedMessages} messages omitted due to the report context limit):\n${JSON.stringify(boundedTranscript.messages)}\nReturn report JSON only.` }
-        ]);
+        ], REPORT_MAX_TOKENS);
         const rawReport = parseJson(content);
         // Evidence is validated against exactly the candidate answers the model saw.
         const candidateAnswers = boundedTranscript.messages
