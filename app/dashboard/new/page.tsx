@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { INTERVIEW_STYLES, INTERVIEW_STYLE_KEYS, type InterviewStyleKey } from "@/lib/interview-style-policy.mjs";
 
 export default function NewInterview() {
   const [candidateName,setCandidateName]=useState("");
@@ -9,6 +10,7 @@ export default function NewInterview() {
   const [resume,setResume]=useState("");
   const [jobDescription,setJobDescription]=useState("");
   const [mode,setMode]=useState("live");
+  const [interviewStyle,setInterviewStyle]=useState<InterviewStyleKey>("professional");
   const [inviteUrl,setInviteUrl]=useState("");
   const [copied,setCopied]=useState(false);
   const [busy,setBusy]=useState(false);
@@ -33,7 +35,7 @@ export default function NewInterview() {
   const create=async(e:React.FormEvent)=>{
     e.preventDefault();setBusy(true);setError("");setInviteUrl("");setCopied(false);
     try {
-      const response=await fetch("/api/employer/sessions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({candidateName,candidateEmail,role,resume,jobDescription,mode})});
+      const response=await fetch("/api/employer/sessions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({candidateName,candidateEmail,role,resume,jobDescription,mode,interviewStyle})});
       const data:unknown=await response.json();
       if(!response.ok) {
         const message=data&&typeof data==="object"&&"error" in data&&typeof data.error==="string"?data.error:"Could not create interview.";
@@ -63,6 +65,7 @@ export default function NewInterview() {
           {resumeNote&&<small>{resumeNote}</small>}</div>
         <label className="wide">Job description<textarea required rows={6} value={jobDescription} onChange={e=>setJobDescription(e.target.value)} placeholder="Paste responsibilities and required skills..."/></label>
         <label className="wide">Interview format<select value={mode} onChange={e=>setMode(e.target.value)}><option value="live">Live voice and video</option><option value="recorded">Recorded interview</option></select></label>
+        <label className="wide">Interviewer style<select value={interviewStyle} onChange={e=>setInterviewStyle(e.target.value as InterviewStyleKey)}>{INTERVIEW_STYLE_KEYS.map(key=><option key={key} value={key}>{INTERVIEW_STYLES[key].label} — {INTERVIEW_STYLES[key].description}</option>)}</select></label>
         {error&&<p className="error-box wide">{error}</p>}
         <button className="primary-btn wide" disabled={busy}>{busy?"Creating invitation…":"Create interview invitation ↗"}</button>
       </form>
