@@ -6,6 +6,7 @@ import { GrokRealtimeClient } from "@/lib/grok-realtime-client";
 import { buildRealtimeInterviewInstructions } from "@/lib/realtime-interview-instructions.mjs";
 import { buildStyleGuidance } from "@/lib/interview-style-policy.mjs";
 import { CoachReport } from "./coach-report";
+import { ProgressPanel } from "./progress-panel";
 import { isIceCandidateForDescription } from "@/lib/signalling-policy.mjs";
 
 type ChatMessage = { role: "assistant" | "user"; content: string };
@@ -52,6 +53,8 @@ export default function Home() {
   const [interviewStyle, setInterviewStyle] = useState("professional");
   const [hints, setHints] = useState<{ level: number; text: string }[]>([]);
   const [hintBusy, setHintBusy] = useState(false);
+  const [memoryConsent, setMemoryConsent] = useState(false);
+  const [practiceTopics, setPracticeTopics] = useState<string[] | null>(null);
   const [hintsLeftTotal, setHintsLeftTotal] = useState<number | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [cameraOn, setCameraOn] = useState(false);
@@ -144,6 +147,12 @@ export default function Home() {
         setJobDescription(interview.jobDescription);
         setMode(interview.mode === "recorded" ? "recorded" : "live");
         setInterviewStyle(typeof interview.interviewStyle === "string" ? interview.interviewStyle : "professional");
+        setMemoryConsent(Boolean(interview.memoryConsentAt));
+        if (interview.isPractice === true) {
+          let topics: string[] = [];
+          try { const parsed = JSON.parse(interview.practiceFocus || "[]"); if (Array.isArray(parsed)) topics = parsed.filter((item: unknown): item is string => typeof item === "string"); } catch { topics = []; }
+          setPracticeTopics(topics);
+        }
         const restoredMessages = (interview.messages || []).map((message: { role: string; content: string; isTerminal?: boolean }) => ({
           role: message.role === "assistant" ? "assistant" as const : "user" as const,
           content: message.content
@@ -408,7 +417,7 @@ export default function Home() {
         activeInviteToken = savedData.inviteToken;
         setInviteToken(activeInviteToken);
       }
-      const data = await callApi({ action: "start", candidateName, role, resume, jobDescription, mode, sessionId: activeSessionId, consentAccepted: true, inviteToken: activeInviteToken || undefined }) as InterviewReply;
+      const data = await callApi({ action: "start", candidateName, role, resume, jobDescription, mode, sessionId: activeSessionId, consentAccepted: true, memoryConsent, inviteToken: activeInviteToken || undefined }) as InterviewReply;
       // The server has exchanged the bearer token for an HttpOnly cookie.
       setInviteToken("");
       const initial = [{ role: "assistant" as const, content: data.message }];
@@ -1067,6 +1076,8 @@ export default function Home() {
             <button className={mode === "live" ? "mode-card selected" : "mode-card"} disabled={!!sessionId} onClick={() => setMode("live")}><span className="mode-symbol">◉</span><span><b>Live interview</b><small>Two-way conversation with camera and mic</small></span><span className="radio-dot" /></button>
             <button className={mode === "recorded" ? "mode-card selected" : "mode-card"} disabled={!!sessionId} onClick={() => setMode("recorded")}><span className="mode-symbol">▣</span><span><b>Recorded interview</b><small>Capture a video recording for employer review</small></span><span className="radio-dot" /></button>
           </div>
+          {practiceTopics !== null && <div className="hint-panel"><b>Practice session</b> — {practiceTopics.length ? `focused on: ${practiceTopics.join(", ")}.` : "a fresh retake with new questions."}</div>}
+          <label className="consent"><input type="checkbox" checked={memoryConsent} disabled={practiceTopics !== null} onChange={e => setMemoryConsent(e.target.checked)} /><span>Optional: remember my results from this interview, matched by the email on my invitation, so future interviews can be personalized and I can track my progress. I can still use the interview if I leave this unchecked.</span></label>
           <label className="consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /><span>I understand that my resume, job details and interview answers are processed by xAI Grok. In live mode, microphone audio is streamed to xAI in real time for the spoken AI interview, and finalized text transcripts are saved with my interview. If I grant camera and microphone permission, audio and video recording starts automatically and is uploaded to the interview server for employer review. I can stop recording at any time. The browser temporarily saves recording segments on this device until upload succeeds, so an unfinished upload may be recoverable after a refresh. The assessment is based on my answers, not my appearance, accent or voice characteristics.</span></label>
           {error && <div className="error-box">{error}</div>}
           <button className="primary-btn" onClick={startInterview} disabled={busy}>{busy ? "Preparing interviewer..." : "Start 15-minute interview"} <span>↗</span></button>
@@ -1106,6 +1117,7 @@ export default function Home() {
         <div className="report-card"><h3>Role skill assessment</h3><div className="skill-table">{report.skills.map((s,i)=><div className="skill-row" key={i}><b>{s.skill}</b><span>{s.rating}</span><p>{s.evidence}</p></div>)}</div></div>
         <div className="report-card"><h3>Question-by-question evidence</h3>{report.questionFeedback.map((q,i)=><div className="feedback-row" key={i}><b>Q{i+1}. {q.question}</b><p>{q.assessment}</p><small>Evidence: {q.evidence}</small></div>)}</div>
         <CoachReport report={report} />
+        {sessionId && <ProgressPanel sessionId={sessionId} />}
         <p className="report-disclaimer">{report.disclaimer || "This AI-generated report is decision support, not an automated hiring decision. Review the transcript and evidence before taking action."}</p>
         <button className="outline-btn back-btn" disabled={!!sessionId && !recordingRecoveryChecked || recoverableRecording || uploadingRecording} onClick={() => { finishStartedRef.current = false; setPhase("setup"); setHistory([]); setReport(null); setTerminalTurn(false); setSeconds(0); setSessionId(""); setInviteToken(""); setConsent(false); setError(""); setRecording(false); setUploadingRecording(false); setRecordingSaved(false); recordingSavedRef.current = false; recordingUploadInProgressRef.current = false; recorderRef.current = null; recordingCompleteRef.current = null; streamRef.current?.getTracks().forEach(t=>t.stop()); streamRef.current = null; setCameraOn(false); }}>{!!sessionId && !recordingRecoveryChecked ? "Checking saved recording…" : recoverableRecording ? "Recover your saved recording before starting another interview" : uploadingRecording ? "Recording recovery in progress…" : "＋ Create another interview"}</button>
       </section>}
