@@ -12,6 +12,7 @@ model Interview {
   candidateName   String
   role            String
   mode            String   @default("live")
+  interviewStyle  String   @default("professional")
   status          String   @default("completed")
   resumeText      String
   jobDescription  String
@@ -39,10 +40,26 @@ model Interview {
   messages        InterviewMessage[]
   decisionHistory EmployerDecisionHistory[]
   signals         InterviewSignal[]
+  hints           InterviewHint[]
   @@index([createdAt])
   @@index([createdAt, id])
   @@index([status, createdAt])
   @@index([candidateName])
+}
+
+// Progressive "Help me answer" hints. One row per delivered hint level; the unique
+// key makes duplicate clicks idempotent and caps each question at three levels.
+model InterviewHint {
+  id                String    @id @default(cuid())
+  interviewId       String
+  questionMessageId String
+  level             Int
+  hintText          String
+  createdAt         DateTime  @default(now())
+  interview         Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+
+  @@unique([questionMessageId, level])
+  @@index([interviewId, createdAt])
 }
 
 model LoginAttempt {
