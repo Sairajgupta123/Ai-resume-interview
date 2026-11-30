@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
     }
     const ids = rawIds as string[];
     const interviews = await db.interview.findMany({
-      where: { id: { in: ids }, status: "completed" },
+      where: { id: { in: ids }, status: "completed", isPractice: false },
       select: {
         id: true, candidateName: true, role: true, overallScore: true,
         recommendation: true, reportJson: true

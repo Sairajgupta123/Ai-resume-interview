@@ -84,6 +84,8 @@ export async function GET(request: NextRequest) {
   }
   try {
     const rows = await db.interview.findMany({
+      // Candidate-initiated practice sessions are not employer interviews.
+      where: { isPractice: false },
       take: 101,
       ...(cursorValue ? { cursor: { id: cursorValue }, skip: 1 } : {}),
       orderBy: [{ createdAt: "desc" }, { id: "desc" }],

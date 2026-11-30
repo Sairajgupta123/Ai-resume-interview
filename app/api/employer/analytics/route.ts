@@ -18,15 +18,15 @@ export async function GET() {
         ? { gte: window.start, lte: now }
         : { gte: window.start, lt: window.end };
       const [total, completed] = await Promise.all([
-        db.interview.count({ where: { createdAt: dateFilter } }),
-        db.interview.count({ where: { createdAt: dateFilter, status: "completed" } })
+        db.interview.count({ where: { isPractice: false, createdAt: dateFilter } }),
+        db.interview.count({ where: { isPractice: false, createdAt: dateFilter, status: "completed" } })
       ]);
       return { total, completed };
     });
     const [statusGroups, decisionGroups, roleGroups, weeklyCounts] = await Promise.all([
-      db.interview.groupBy({ by: ["status"], _count: { _all: true } }),
-      db.interview.groupBy({ by: ["employerDecision"], _count: { _all: true } }),
-      db.interview.groupBy({ by: ["role"], _count: { _all: true } }),
+      db.interview.groupBy({ by: ["status"], where: { isPractice: false }, _count: { _all: true } }),
+      db.interview.groupBy({ by: ["employerDecision"], where: { isPractice: false }, _count: { _all: true } }),
+      db.interview.groupBy({ by: ["role"], where: { isPractice: false }, _count: { _all: true } }),
       Promise.all(weeklyQueries)
     ]);
 
@@ -37,6 +37,7 @@ export async function GET() {
     while (true) {
       const batch: Array<{ id: string; reportJson: string | null }> = await db.interview.findMany({
         where: {
+          isPractice: false,
           status: "completed",
           reportJson: { not: null },
           ...(lastReportId ? { id: { gt: lastReportId } } : {})
