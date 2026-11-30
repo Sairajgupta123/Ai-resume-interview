@@ -124,7 +124,7 @@ async function askGrok(messages: { role: "system" | "user" | "assistant"; conten
   if (!key) throw new Error("XAI_API_KEY is missing. Add it to .env.local.");
   let response: Response;
   try {
-    response = await fetch("https://api.x.ai/v1/chat/completions", {
+    response = await fetch(process.env.LLM_API_URL || "https://api.x.ai/v1/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({

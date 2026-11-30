@@ -153,6 +153,15 @@ export default function Home() {
     return () => { cancelled = true; };
   }, []);
 
+  // The preview <video> only mounts once cameraOn is true, so attach the stream
+  // after render instead of inside enableCamera, where videoRef is still null.
+  useEffect(() => {
+    if (cameraOn && videoRef.current && streamRef.current && videoRef.current.srcObject !== streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      void videoRef.current.play().catch(() => undefined);
+    }
+  }, [cameraOn, phase]);
+
   useEffect(() => {
     if (phase !== "interview" || mode !== "live" || !cameraOn || !sessionId || !streamRef.current) return;
     let stopped = false;
@@ -899,7 +908,11 @@ export default function Home() {
       client.close();
       if (grokVoiceRef.current === client) grokVoiceRef.current = null;
       setVoiceStatus("unavailable");
-      setError(error instanceof Error ? error.message : "Could not start Grok voice.");
+      // Live AI voice needs the xAI realtime API. Fall back to the browser's own
+      // speech so the interview still works: questions are read aloud, and the
+      // candidate answers with the "Use voice" button or by typing.
+      if (openingMessage) speak(openingMessage);
+      setError("Live AI voice is not available with the current AI provider. Questions are read aloud by your browser; answer with “Use voice” or by typing.");
     } finally {
       voiceConnectInProgressRef.current = false;
     }
