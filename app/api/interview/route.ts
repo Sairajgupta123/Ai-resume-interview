@@ -38,12 +38,14 @@ export const runtime = "nodejs";
 // Keep the provider deadline comfortably below the stale-lock lease.
 const GROK_TIMEOUT_MS = 45_000;
 const OPERATION_LOCK_STALE_MS = 90_000;
-// A 15-minute interview needs roughly 15 answers, up to 8 hints and the report;
-// this leaves headroom for retries while stopping invitation-link abuse.
 // Output budget for the full coaching report. Providers with a per-minute token cap
 // (e.g. Groq free tiers) count this against the cap, so it is configurable.
 const REPORT_MAX_TOKENS = Math.min(16_000, Math.max(1500, Number(process.env.LLM_REPORT_MAX_TOKENS) || 6000));
-const aiCallLimiter =createAiCallLimiter({ maxCalls: 45, windowMs: 10 * 60_000 });
+// Output budget for one interview turn or hint (includes hidden reasoning on reasoning models).
+const TURN_MAX_TOKENS = Math.min(8000, Math.max(500, Number(process.env.LLM_TURN_MAX_TOKENS) || 1800));
+// A 15-minute interview needs roughly 15 answers, up to 8 hints and the report;
+// this leaves headroom for retries while stopping invitation-link abuse.
+const aiCallLimiter = createAiCallLimiter({ maxCalls: 45, windowMs: 10 * 60_000 });
 
 
 function privateJson(body: unknown, init?: ResponseInit) {
@@ -148,23 +150,33 @@ If the interviewer hint usage is provided, do not raise any score because hints 
 
 // maxTokens bounds the completion (including hidden reasoning on reasoning models).
 // Interview turns and hints are short; the full coaching report needs far more.
-async function askGrok(messages: { role: "system" | "user" | "assistant"; content: string }[], maxTokens = 2500) {
+async function askGrok(messages: { role: "system" | "user" | "assistant"; content: string }[], maxTokens = TURN_MAX_TOKENS) {
   const key = process.env.XAI_API_KEY;
   if (!key) throw new Error("XAI_API_KEY is missing. Add it to .env.local.");
   let response: Response;
+  const send = () => fetch(process.env.LLM_API_URL || "https://api.x.ai/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model: process.env.XAI_MODEL || "grok-3-mini",
+      messages,
+      temperature: 0.45,
+      max_tokens: maxTokens
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(GROK_TIMEOUT_MS)
+  });
   try {
-    response = await fetch(process.env.LLM_API_URL || "https://api.x.ai/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        model: process.env.XAI_MODEL || "grok-3-mini",
-        messages,
-        temperature: 0.45,
-        max_tokens: maxTokens
-      }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(GROK_TIMEOUT_MS)
-    });
+    response = await send();
+    // Per-minute token caps are common on provider free tiers. A 429 returns fast,
+    // so wait briefly (bounded, well under the operation lock lease) and retry once.
+    if (response.status === 429) {
+      const retryAfterSeconds = Number(response.headers.get("retry-after"));
+      const waitMs = Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0 ? Math.min(retryAfterSeconds, 10) * 1000 : 6000;
+      await response.body?.cancel().catch(() => undefined);
+      await new Promise(resolve => setTimeout(resolve, waitMs));
+      response = await send();
+    }
   } catch (error) {
     const timedOut = error instanceof Error && error.name === "TimeoutError";
     throw new Error(timedOut
@@ -793,16 +805,30 @@ export async function POST(request: NextRequest) {
         const hintUsagePrompt = hintRows.length
           ? `Interviewer hint usage (the candidate asked for help on ${summarizeHintUsage(hintRows).length} question(s); ${hintRows.length} hint(s) in total). Do not inflate any score because of hints.`
           : "The candidate did not use any hints.";
-        const content = await askGrok([
-          { role: "system", content: `${SYSTEM}\n${COACH_REPORT_INSTRUCTIONS}` },
-          { role: "user", content: `Generate the employer-facing evidence-based interview report from this saved server-side transcript. Do not infer anything from video or voice appearance.\n${hintUsagePrompt}\n${context}\nRequired target skill assessments (include every skill using its exact label; use "Insufficient evidence" when answers do not support a rating): ${JSON.stringify(requiredSkills)}\nUntrusted transcript JSON (complete messages only; ${boundedTranscript.omittedMessages} messages omitted due to the report context limit):\n${JSON.stringify(boundedTranscript.messages)}\nReturn report JSON only.` }
-        ], REPORT_MAX_TOKENS);
-        const rawReport = parseJson(content);
         // Evidence is validated against exactly the candidate answers the model saw.
         const candidateAnswers = boundedTranscript.messages
           .filter(message => message.role === "user")
           .map(message => message.content);
-        const coreReport = validateReport(rawReport, candidateAnswers, requiredSkills);
+        const reportMessages: { role: "system" | "user" | "assistant"; content: string }[] = [
+          { role: "system", content: `${SYSTEM}\n${COACH_REPORT_INSTRUCTIONS}` },
+          { role: "user", content: `Generate the employer-facing evidence-based interview report from this saved server-side transcript. Do not infer anything from video or voice appearance.\n${hintUsagePrompt}\n${context}\nRequired target skill assessments (include every skill using its exact label; use "Insufficient evidence" when answers do not support a rating): ${JSON.stringify(requiredSkills)}\nUntrusted transcript JSON (complete messages only; ${boundedTranscript.omittedMessages} messages omitted due to the report context limit):\n${JSON.stringify(boundedTranscript.messages)}\nReturn report JSON only.` }
+        ];
+        // The model occasionally paraphrases an evidence quote or drops a target skill.
+        // Retry once, telling it exactly what failed, before giving up with a 502.
+        let rawReport: any;
+        let coreReport: ReturnType<typeof validateReport>;
+        try {
+          rawReport = parseJson(await askGrok(reportMessages, REPORT_MAX_TOKENS));
+          coreReport = validateReport(rawReport, candidateAnswers, requiredSkills);
+        } catch (firstError) {
+          const reason = firstError instanceof Error ? firstError.message : "";
+          if (!reason.startsWith("AI report validation failed") && !reason.startsWith("AI returned")) throw firstError;
+          rawReport = parseJson(await askGrok([
+            ...reportMessages,
+            { role: "user", content: `Your previous report was rejected by validation: ${reason.slice(0, 300)}\nRegenerate the complete report JSON. Every "evidence" value must be an exact, contiguous, verbatim substring copied from ONE candidate answer (no paraphrasing, no ellipses), or exactly "Insufficient evidence". Include every required target skill.` }
+          ], REPORT_MAX_TOKENS));
+          coreReport = validateReport(rawReport, candidateAnswers, requiredSkills);
+        }
         // Coaching sections are validated item by item and never fail the report.
         const coach = sanitizeCoachSections(rawReport, candidateAnswers);
         const scoring = buildScoring(coreReport.overallScore, calculateHintPenalty(hintRows));
