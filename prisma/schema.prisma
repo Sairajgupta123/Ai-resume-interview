@@ -13,6 +13,11 @@ model Interview {
   role            String
   mode            String   @default("live")
   interviewStyle  String   @default("professional")
+  // Candidate-initiated focused practice. Practice sessions are hidden from employer lists and analytics.
+  isPractice      Boolean  @default(false)
+  practiceFocus   String?
+  // Set only when the candidate opted in to remembering results across interviews (matched by invite email).
+  memoryConsentAt DateTime?
   status          String   @default("completed")
   resumeText      String
   jobDescription  String
@@ -41,10 +46,13 @@ model Interview {
   decisionHistory EmployerDecisionHistory[]
   signals         InterviewSignal[]
   hints           InterviewHint[]
+  topicResults    InterviewTopicResult[]
   @@index([createdAt])
   @@index([createdAt, id])
   @@index([status, createdAt])
   @@index([candidateName])
+  @@index([candidateEmail, createdAt])
+  @@index([isPractice, createdAt])
 }
 
 // Progressive "Help me answer" hints. One row per delivered hint level; the unique
@@ -60,6 +68,23 @@ model InterviewHint {
 
   @@unique([questionMessageId, level])
   @@index([interviewId, createdAt])
+}
+
+// Per-topic result derived from a completed, validated report (skill ratings and
+// evidence-backed dimension scores). Only written when the candidate consented to
+// memory; deleted with the interview (cascade). The candidate is found through
+// Interview.candidateEmail, so no profile data is duplicated here.
+model InterviewTopicResult {
+  id          String    @id @default(cuid())
+  interviewId String
+  kind        String
+  name        String
+  score       Int?
+  createdAt   DateTime  @default(now())
+  interview   Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+
+  @@unique([interviewId, kind, name])
+  @@index([interviewId])
 }
 
 model LoginAttempt {
