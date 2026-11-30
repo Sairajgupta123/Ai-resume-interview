@@ -411,7 +411,7 @@ export async function POST(request: NextRequest) {
       `Candidate: ${body.candidateName || "Candidate"}`,
       `Target role: ${body.role || "Not specified"}`,
       `Interview mode: ${body.mode || "live"}`,
-      `Candidate resume text:\n${(body.resume || "").slice(0, 14000)}`,
+      `Candidate resume text:\n${(body.resume || "").trim().slice(0, 14000) || "No resume was provided. Base questions on the job description and the candidate's own answers; ask about their background directly and never invent resume facts."}`,
       `Job description:\n${(body.jobDescription || "").slice(0, 10000)}`
     ].join("\n\n");
 
