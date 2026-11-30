@@ -24,6 +24,7 @@ async function candidateResponse(id: string, token: string | null, exchange = fa
       candidateName: true,
       role: true,
       mode: true,
+      interviewStyle: true,
       resumeText: true,
       jobDescription: true,
       status: true,

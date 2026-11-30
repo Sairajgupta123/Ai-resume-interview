@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { isEmployerAuthenticated } from "@/lib/auth";
 import { createInvitationToken, hashInvitationToken } from "@/lib/invitation";
+import { isValidInterviewStyle, normalizeInterviewStyle } from "@/lib/interview-style-policy.mjs";
 
 const MAX_REQUEST_BYTES = 40_000;
 const INVITATION_LIFETIME_MS = 72 * 60 * 60 * 1000;
@@ -84,6 +85,10 @@ export async function POST(request: NextRequest) {
       { status: 400, headers: privateHeaders }
     );
   }
+  if (body.interviewStyle !== undefined && !isValidInterviewStyle(body.interviewStyle)) {
+    return NextResponse.json({ error: "Choose a valid interviewer style." }, { status: 400, headers: privateHeaders });
+  }
+  const interviewStyle = normalizeInterviewStyle(body.interviewStyle);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidateEmail)) {
     return NextResponse.json({ error: "Enter a valid candidate email." }, { status: 400, headers: privateHeaders });
   }
@@ -97,6 +102,7 @@ export async function POST(request: NextRequest) {
         candidateEmail,
         role,
         mode,
+        interviewStyle,
         status: "invited",
         resumeText: resume,
         jobDescription,
