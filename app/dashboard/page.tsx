@@ -1,5 +1,5 @@
 "use client";
-
+import { CoachReport } from "../coach-report";
 import { useEffect, useRef, useState } from "react";
 import { buildCsv } from "@/lib/csv-export.mjs";
 import RecordingPlayer from "./recording-player";
@@ -754,6 +754,7 @@ function ReportView({json}:{json:string}) {
     {skills.length ? skills.map((item,i)=><div className="drawer-skill" key={i}><b>{text(item.skill, "Unnamed skill")}</b><span>{text(item.rating, "Insufficient evidence")}</span><p>{text(item.evidence, "Insufficient evidence")}</p></div>) : <p>No skill assessments were recorded.</p>}
     <h3>Question-by-question evidence</h3>
     {questionFeedback.length ? questionFeedback.map((item,i)=><div className="drawer-skill" key={i}><b>Q{i+1}. {text(item.question, "Question unavailable")}</b><p>{text(item.assessment, "No assessment was recorded.")}</p><small>Evidence: {text(item.evidence, "Insufficient evidence")}</small></div>) : <p>No question-level feedback was recorded.</p>}
+    <CoachReport report={report} />
     {typeof report.disclaimer === "string" && report.disclaimer.trim() && <p className="drawer-sub">{report.disclaimer}</p>}
   </div>;
 }
