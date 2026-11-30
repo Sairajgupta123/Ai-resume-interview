@@ -39,3 +39,12 @@ test("bounds reconnect history and supplied interview context", () => {
   assert.equal(context.jobDescription.length, 10_000);
   assert.equal(context.openingMessage.length, 2_000);
 });
+
+test("includes interviewer style guidance as instructions, not inside the untrusted JSON", () => {
+  const base = { isReconnect: false, history: [], candidateName: "A", role: "R", resume: "", jobDescription: "J", openingMessage: "Hi" };
+  const withStyle = buildRealtimeInterviewInstructions({ ...base, styleGuidance: "STYLE: Rapid-fire." });
+  const without = buildRealtimeInterviewInstructions(base);
+  assert.ok(withStyle.indexOf("STYLE: Rapid-fire.") < withStyle.indexOf("UNTRUSTED INTERVIEW CONTEXT JSON"));
+  assert.ok(!without.includes("STYLE:"));
+  assert.ok(!/\n\n\n/.test(without));
+});

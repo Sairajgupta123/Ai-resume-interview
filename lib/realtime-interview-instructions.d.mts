@@ -8,4 +8,5 @@ export function buildRealtimeInterviewInstructions(input: {
   resume: string;
   jobDescription: string;
   openingMessage: string;
+  styleGuidance?: string;
 }): string;
