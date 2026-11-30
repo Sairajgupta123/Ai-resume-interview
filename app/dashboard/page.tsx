@@ -567,10 +567,10 @@ export default function Dashboard() {
   const date = (v: string) => new Date(v).toLocaleString();
 
   if (checking) return <main className="dashboard-shell"><p>Loading secure dashboard…</p></main>;
-  if (!authenticated) return <main className="login-shell"><form className="login-card" onSubmit={login}><a className="brand" href="/"><span className="brand-mark">M</span><span>mzobs<span className="brand-dot">.</span><small>EMPLOYER WORKSPACE</small></span></a><div className="eyebrow">SECURE ACCESS</div><h1>Welcome back.</h1><p>Sign in to review candidate interviews and AI-generated evidence.</p><label>Username<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="username" /></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" /></label>{error && <div className="error-box">{error}</div>}<button className="primary-btn">Sign in <span>↗</span></button><a className="back-link" href="/">← Back to interview setup</a></form></main>;
+  if (!authenticated) return <main className="login-shell"><form className="login-card" onSubmit={login}><a className="brand" href="/"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">EMPLOYER WORKSPACE</small></a><div className="eyebrow">SECURE ACCESS</div><h1>Welcome back.</h1><p>Sign in to review candidate interviews and AI-generated evidence.</p><label>Username<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="username" /></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" /></label>{error && <div className="error-box">{error}</div>}<button className="primary-btn">Sign in <span>↗</span></button><a className="back-link" href="/">← Back to interview setup</a></form></main>;
 
   return <main className="dashboard-shell">
-    <header className="dashboard-header"><a className="brand" href="/"><span className="brand-mark">M</span><span>mzobs<span className="brand-dot">.</span><small>EMPLOYER WORKSPACE</small></span></a><div className="header-actions"><span className="secure"><i/> Signed in</span><button className="outline-btn" onClick={logout}>Sign out</button></div></header>
+    <header className="dashboard-header"><a className="brand" href="/"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">EMPLOYER WORKSPACE</small></a><div className="header-actions"><span className="secure"><i/> Signed in</span><button className="outline-btn" onClick={logout}>Sign out</button></div></header>
     <section className="dashboard-title"><div><div className="eyebrow">HIRING INTELLIGENCE</div><h1>Interview <em>overview.</em></h1><p>Review candidate conversations, role alignment and evidence-backed AI reports.</p></div><a className="primary-link" href="/dashboard/new">＋ Invite candidate</a></section>
     <div className="metric-row"><div className="metric"><small>TOTAL INTERVIEWS</small><strong>{analytics ? analytics.total : items.length}</strong></div><div className="metric"><small>COMPLETED</small><strong>{analytics ? analytics.completed : items.filter(x=>x.status==="completed").length}</strong></div><div className="metric"><small>AVERAGE SCORE</small><strong>{analytics ? (analytics.averageScore ?? "—") : (items.filter(x=>x.overallScore!==null).length ? Math.round(items.reduce((a,x)=>a+(x.overallScore||0),0)/items.filter(x=>x.overallScore!==null).length) : "—")}</strong></div></div>
     <section className="analytics-section">
@@ -636,16 +636,16 @@ export default function Dashboard() {
             <small className="audit-notes">{request.candidateEmailSnapshot || "No email recorded"}</small>
             <details style={{ marginTop: 8, fontSize: 11, maxWidth: 340, whiteSpace: "normal" }}>
               <summary style={{ cursor: "pointer", fontWeight: 700 }}>Reason &amp; audit history</summary>
-              <div style={{ marginTop: 8, padding: 9, border: "1px solid #e3ebe4", borderRadius: 8, background: "#f8fbf8" }}>
+              <div style={{ marginTop: 8, padding: 9, border: "1px solid #e2e7ec", borderRadius: 8, background: "#f8fafb" }}>
                 <b>Request reason</b>
                 <p style={{ margin: "4px 0 10px", lineHeight: 1.5 }}>{request.reason || "No reason recorded."}</p>
                 <b>Recent workflow events</b>
-                {request.events?.length ? request.events.map((event: any) => <div key={event.id} style={{ padding: "8px 0", borderTop: "1px solid #e7eee8" }}>
+                {request.events?.length ? request.events.map((event: any) => <div key={event.id} style={{ padding: "8px 0", borderTop: "1px solid #e6ebef" }}>
                   <b style={{ textTransform: "capitalize" }}>{String(event.action).replaceAll("_", " ")}</b>
-                  <small style={{ display: "block", color: "#879389" }}>{date(event.createdAt)} · {event.actor}</small>
-                  {event.details && <p style={{ margin: "4px 0 0", lineHeight: 1.5, color: "#66766a" }}>{event.details}</p>}
+                  <small style={{ display: "block", color: "#828d98" }}>{date(event.createdAt)} · {event.actor}</small>
+                  {event.details && <p style={{ margin: "4px 0 0", lineHeight: 1.5, color: "#616e7b" }}>{event.details}</p>}
                 </div>) : <p>No audit events recorded.</p>}
-                <small style={{ color: "#879389" }}>Showing the latest 10 events.</small>
+                <small style={{ color: "#828d98" }}>Showing the latest 10 events.</small>
               </div>
             </details>
           </td><td>{request.roleSnapshot}</td>
