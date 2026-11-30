@@ -33,13 +33,16 @@ export async function POST(request: NextRequest) {
   const body = parsed.value;
   const candidateName = requiredText(body, "candidateName", 160);
   const role = requiredText(body, "role", 160);
-  const resume = requiredText(body, "resume", 20_000);
+  // Resume is optional: the AI interviewer falls back to the job description.
+  const resumeRaw = body.resume;
+  const resume = typeof resumeRaw === "string" ? resumeRaw.trim() : "";
+  const resumeValid = resume.length <= 20_000;
   const jobDescription = requiredText(body, "jobDescription", 16_000);
   const mode = body.mode === "recorded" ? "recorded" : body.mode === "live" || body.mode === undefined ? "live" : null;
 
-  if (!candidateName || !role || !resume || !jobDescription || !mode) {
+  if (!candidateName || !role || !resumeValid || !jobDescription || !mode) {
     return NextResponse.json(
-      { error: "Provide a valid candidate name, role, resume, job description and interview format." },
+      { error: "Provide a valid candidate name, role, job description (and a resume under 20,000 characters, if provided) and interview format." },
       { status: 400, headers: privateHeaders }
     );
   }
