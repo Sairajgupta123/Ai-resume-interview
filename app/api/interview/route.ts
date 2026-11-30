@@ -17,6 +17,8 @@ import { buildHintInstruction, calculateHintPenalty, canRequestHint, MAX_HINT_LE
 import { buildAnswerTimeline } from "@/lib/answer-timeline-policy.mjs";
 import { ANSWER_STRUCTURES, buildScoring, DIMENSION_NAMES, PRIORITIES, RED_FLAG_TYPES, RESUME_DEFENSE_STATUSES, sanitizeCoachSections, STRUCTURE_ISSUES } from "@/lib/coach-report-policy.mjs";
 import { createAiCallLimiter } from "@/lib/ai-call-limit-policy.mjs";
+import { buildTopicRows, normalizeCandidateEmail } from "@/lib/candidate-memory-policy.mjs";
+import { buildInterviewMemoryGuidance } from "@/lib/candidate-memory-service";
 
 function attachCandidateCookie(response: NextResponse, request: NextRequest, sessionId: string, expiresAt: Date | null) {
   const token = getCandidateInvitationToken(request, sessionId);
@@ -110,6 +112,7 @@ type Payload = {
   sessionId?: string;
   requestId?: string;
   consentAccepted?: boolean;
+  memoryConsent?: boolean;
   interviewStyle?: string;
 };
 
@@ -318,6 +321,8 @@ export async function POST(request: NextRequest) {
 
     let startedAt: Date | null = null;
     let interviewStyle = normalizeInterviewStyle(undefined);
+    let memoryGuidance = "";
+    let rememberCandidate = false;
     let invitationExpiresAt: Date | null = null;
     let startLockAt: Date | null = null;
     if (body.sessionId) {
@@ -325,7 +330,7 @@ export async function POST(request: NextRequest) {
         where: { id: body.sessionId },
         select: {
           invitationTokenHash: true, status: true, candidateName: true, role: true,
-          resumeText: true, jobDescription: true, mode: true, interviewStyle: true, startedAt: true, consentAcceptedAt: true, inviteExpiresAt: true
+          resumeText: true, jobDescription: true, mode: true, interviewStyle: true, candidateEmail: true, memoryConsentAt: true, practiceFocus: true, startedAt: true, consentAcceptedAt: true, inviteExpiresAt: true
         }
       });
       if (!session) return privateJson({ error: "Interview session not found." }, { status: 404 });
@@ -360,6 +365,17 @@ export async function POST(request: NextRequest) {
       body.jobDescription = session.jobDescription;
       body.mode = session.mode === "recorded" ? "recorded" : "live";
       interviewStyle = normalizeInterviewStyle(session.interviewStyle);
+      // Memory needs the candidate's opt-in and a valid invite email. On start the
+      // opt-in arrives in this request and is persisted below with the start lock.
+      rememberCandidate = Boolean(normalizeCandidateEmail(session.candidateEmail)) &&
+        (Boolean(session.memoryConsentAt) || (body.action === "start" && body.memoryConsent === true));
+      if (rememberCandidate && (body.action === "start" || body.action === "answer")) {
+        memoryGuidance = await buildInterviewMemoryGuidance({
+          interviewId: body.sessionId,
+          candidateEmail: session.candidateEmail,
+          practiceFocusJson: session.practiceFocus
+        });
+      }
       startedAt = session.startedAt;
       invitationExpiresAt = session.inviteExpiresAt;
 
@@ -383,7 +399,12 @@ export async function POST(request: NextRequest) {
             startedAt: null,
             OR: [{ startLockAt: null }, { startLockAt: { lt: new Date(Date.now() - OPERATION_LOCK_STALE_MS) } }]
           },
-          data: { startLockAt: lockAt, consentAcceptedAt: lockAt, consentVersion: "2026-11-19" }
+          data: {
+            startLockAt: lockAt,
+            consentAcceptedAt: lockAt,
+            consentVersion: "2026-11-19",
+            ...(rememberCandidate && body.memoryConsent === true ? { memoryConsentAt: lockAt } : {})
+          }
         });
         if (lock.count !== 1) {
           const existingQuestion = await db.interviewMessage.findFirst({
@@ -523,7 +544,7 @@ export async function POST(request: NextRequest) {
     if (body.action === "start") {
       try {
         const content = await askGrok([
-          { role: "system", content: `${SYSTEM}\n${buildStyleGuidance(interviewStyle)}` },
+          { role: "system", content: `${SYSTEM}\n${[buildStyleGuidance(interviewStyle), memoryGuidance].filter(Boolean).join("\n\n")}` },
           { role: "user", content: `Begin the interview. Context:\n${context}\nReturn JSON only.` }
         ]);
         const parsed = parseJson(content);
@@ -633,7 +654,7 @@ export async function POST(request: NextRequest) {
           .filter(message => message.role === "assistant")
           .map(message => message.content.slice(0, 240));
         const messages = [
-          { role: "system" as const, content: `${SYSTEM}\n${buildStyleGuidance(interviewStyle)}` },
+          { role: "system" as const, content: `${SYSTEM}\n${[buildStyleGuidance(interviewStyle), memoryGuidance].filter(Boolean).join("\n\n")}` },
           {
             role: "user" as const,
             content: `Interview context:\n${context}\nContinue the interview. Return JSON only.\nAdaptive follow-up guidance (${adaptiveGuidance.depth}): ${adaptiveGuidance.instruction}\n${difficultyGuidance}\nJob skill coverage (${skillCoverage.answered}/${skillCoverage.total} answered, ${skillCoverage.percent}%): ${coverageGuidance}\n${fairnessGuidance}\nPreviously covered interviewer turns (avoid repeating the same skill/question):\n${previousFocuses.join("\n")}`
@@ -807,7 +828,7 @@ export async function POST(request: NextRequest) {
           await db.$transaction(async (tx) => {
             const current = await tx.interview.findUnique({
               where: { id: body.sessionId },
-              select: { status: true, reportLockAt: true, inviteExpiresAt: true }
+              select: { status: true, reportLockAt: true, inviteExpiresAt: true, memoryConsentAt: true, candidateEmail: true }
             });
             if (
               !current ||
@@ -829,6 +850,13 @@ export async function POST(request: NextRequest) {
                 reportLockAt: null
               }
             });
+            // Remember per-topic results only for candidates who opted in (matched by invite email).
+            if (current.memoryConsentAt && normalizeCandidateEmail(current.candidateEmail)) {
+              const topicRows = buildTopicRows(report);
+              if (topicRows.length > 0) {
+                await tx.interviewTopicResult.createMany({ data: topicRows.map(row => ({ interviewId: body.sessionId!, ...row })) });
+              }
+            }
           });
           reportLockAt = null;
         }
