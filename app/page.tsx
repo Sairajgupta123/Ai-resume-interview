@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { cacheRecordingChunk, clearCachedRecording, getCachedRecording, markCachedRecordingComplete } from "@/lib/recording-cache";
 import { GrokRealtimeClient } from "@/lib/grok-realtime-client";
 import { buildRealtimeInterviewInstructions } from "@/lib/realtime-interview-instructions.mjs";
+import { buildStyleGuidance } from "@/lib/interview-style-policy.mjs";
+import { CoachReport } from "./coach-report";
 import { isIceCandidateForDescription } from "@/lib/signalling-policy.mjs";
 
 type ChatMessage = { role: "assistant" | "user"; content: string };
@@ -47,6 +49,10 @@ export default function Home() {
   const [busy, setBusy] = useState(false);
   const [terminalTurn, setTerminalTurn] = useState(false);
   const [error, setError] = useState("");
+  const [interviewStyle, setInterviewStyle] = useState("professional");
+  const [hints, setHints] = useState<{ level: number; text: string }[]>([]);
+  const [hintBusy, setHintBusy] = useState(false);
+  const [hintsLeftTotal, setHintsLeftTotal] = useState<number | null>(null);
   const [report, setReport] = useState<Report | null>(null);
   const [cameraOn, setCameraOn] = useState(false);
   const [recording, setRecording] = useState(false);
@@ -137,6 +143,7 @@ export default function Home() {
         setResume(interview.resumeText);
         setJobDescription(interview.jobDescription);
         setMode(interview.mode === "recorded" ? "recorded" : "live");
+        setInterviewStyle(typeof interview.interviewStyle === "string" ? interview.interviewStyle : "professional");
         const restoredMessages = (interview.messages || []).map((message: { role: string; content: string; isTerminal?: boolean }) => ({
           role: message.role === "assistant" ? "assistant" as const : "user" as const,
           content: message.content
@@ -417,6 +424,20 @@ export default function Home() {
       }
     } catch (e) { setError(e instanceof Error ? e.message : "Could not start interview."); }
     finally { setBusy(false); }
+  };
+
+  // A new interviewer question clears the previous question's hints.
+  useEffect(() => { setHints([]); }, [history.length]);
+
+  const requestHint = async () => {
+    if (hintBusy || busy || terminalTurn || !sessionId) return;
+    setHintBusy(true); setError("");
+    try {
+      const data = await callApi({ action: "hint", sessionId });
+      setHints(previous => [...previous.filter(item => item.level !== data.level), { level: data.level, text: data.hint }].sort((a, b) => a.level - b.level));
+      setHintsLeftTotal(typeof data.hintsLeftTotal === "number" ? data.hintsLeftTotal : null);
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not get a hint."); }
+    finally { setHintBusy(false); }
   };
 
   const sendAnswer = async (value = draft) => {
@@ -825,7 +846,8 @@ export default function Home() {
       role,
       resume,
       jobDescription,
-      openingMessage
+      openingMessage,
+      styleGuidance: buildStyleGuidance(interviewStyle)
     });
     let client: GrokRealtimeClient;
     client = new GrokRealtimeClient({
@@ -1061,7 +1083,8 @@ export default function Home() {
             <div ref={transcriptEndRef} />
           </div>
           {terminalTurn && <div className="privacy-note"><b>The AI interviewer has closed the interview.</b><p>Your answers are saved. Generate the final report to complete this session.</p></div>}
-          <div className="answer-box"><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder={terminalTurn ? "Interview closed — generate your report below." : "Type your answer here..."} rows={3} disabled={terminalTurn || busy} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendAnswer(); } }} /><div className="answer-actions"><button className={listening ? "tool-btn active" : "tool-btn"} onClick={toggleMic} disabled={terminalTurn || voiceStatus === "connected" || voiceStatus === "connecting"}>{listening ? "■ Stop voice input" : "🎙 Use voice"}</button><span>{terminalTurn ? "Interview closed" : "Press Enter to send · Shift + Enter for new line"}</span><button className="send-btn" onClick={() => sendAnswer()} disabled={terminalTurn || busy || !draft.trim()}>Send answer ↗</button></div></div>
+          {hints.length > 0 && <div className="hint-panel" aria-live="polite">{hints.map(item => <p key={item.level}><b>Hint {item.level}/3:</b> {item.text}</p>)}<small>Using hints lowers your final score slightly{hintsLeftTotal !== null ? ` · ${hintsLeftTotal} hint${hintsLeftTotal === 1 ? "" : "s"} left in this interview` : ""}.</small></div>}
+          <div className="answer-box"><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder={terminalTurn ? "Interview closed — generate your report below." : "Type your answer here..."} rows={3} disabled={terminalTurn || busy} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendAnswer(); } }} /><div className="answer-actions"><button className={listening ? "tool-btn active" : "tool-btn"} onClick={toggleMic} disabled={terminalTurn || voiceStatus === "connected" || voiceStatus === "connecting"}>{listening ? "■ Stop voice input" : "🎙 Use voice"}</button><button className="tool-btn" onClick={() => void requestHint()} disabled={terminalTurn || busy || hintBusy || hints.length >= 3 || !sessionId}>{hintBusy ? "Getting hint…" : hints.length >= 3 ? "No more hints" : hints.length ? "💡 Next hint" : "💡 Help me answer"}</button><span>{terminalTurn ? "Interview closed" : "Press Enter to send · Shift + Enter for new line"}</span><button className="send-btn" onClick={() => sendAnswer()} disabled={terminalTurn || busy || !draft.trim()}>Send answer ↗</button></div></div>
           {error && <div className="error-box">{error}</div>}
           <div className="session-footer"><span>✳ AI-generated questions · Job-related evaluation only</span><button onClick={() => finishInterview() } disabled={busy}>End interview & generate report</button></div>
         </div>
@@ -1082,6 +1105,7 @@ export default function Home() {
         <div className="report-columns"><div className="report-card"><h3>Strengths</h3>{report.strengths.map((x,i)=><div className="bullet good" key={i}>＋ {x}</div>)}</div><div className="report-card"><h3>Development areas</h3>{report.improvementAreas.map((x,i)=><div className="bullet" key={i}>↗ {x}</div>)}</div></div>
         <div className="report-card"><h3>Role skill assessment</h3><div className="skill-table">{report.skills.map((s,i)=><div className="skill-row" key={i}><b>{s.skill}</b><span>{s.rating}</span><p>{s.evidence}</p></div>)}</div></div>
         <div className="report-card"><h3>Question-by-question evidence</h3>{report.questionFeedback.map((q,i)=><div className="feedback-row" key={i}><b>Q{i+1}. {q.question}</b><p>{q.assessment}</p><small>Evidence: {q.evidence}</small></div>)}</div>
+        <CoachReport report={report} />
         <p className="report-disclaimer">{report.disclaimer || "This AI-generated report is decision support, not an automated hiring decision. Review the transcript and evidence before taking action."}</p>
         <button className="outline-btn back-btn" disabled={!!sessionId && !recordingRecoveryChecked || recoverableRecording || uploadingRecording} onClick={() => { finishStartedRef.current = false; setPhase("setup"); setHistory([]); setReport(null); setTerminalTurn(false); setSeconds(0); setSessionId(""); setInviteToken(""); setConsent(false); setError(""); setRecording(false); setUploadingRecording(false); setRecordingSaved(false); recordingSavedRef.current = false; recordingUploadInProgressRef.current = false; recorderRef.current = null; recordingCompleteRef.current = null; streamRef.current?.getTracks().forEach(t=>t.stop()); streamRef.current = null; setCameraOn(false); }}>{!!sessionId && !recordingRecoveryChecked ? "Checking saved recording…" : recoverableRecording ? "Recover your saved recording before starting another interview" : uploadingRecording ? "Recording recovery in progress…" : "＋ Create another interview"}</button>
       </section>}
