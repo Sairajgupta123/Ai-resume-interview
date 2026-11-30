@@ -384,8 +384,8 @@ export default function Home() {
   };
 
   const startInterview = async () => {
-    if (!candidateName.trim() || !role.trim() || !resume.trim() || !jobDescription.trim()) {
-      setError("Please complete candidate name, role, resume and job description."); return;
+    if (!candidateName.trim() || !role.trim() || !jobDescription.trim()) {
+      setError("Please complete candidate name, role and job description."); return;
     }
     if (!consent) { setError("Please confirm consent before starting the interview."); return; }
     setBusy(true); setError("");
@@ -1017,7 +1017,7 @@ export default function Home() {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="brand" href="#"><span className="brand-mark">M</span><span>mzobs<span className="brand-dot">.</span><small>AI INTERVIEW STUDIO</small></span></a>
+        <a className="brand" href="#"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">AI INTERVIEW STUDIO</small></a>
         <div className="topbar-right"><span className="secure"><i /> Secure interview workspace</span><a className="avatar" href="/dashboard" aria-label="Employer dashboard">HR</a></div>
       </header>
 
@@ -1037,7 +1037,7 @@ export default function Home() {
           <div className="form-grid">
             <label>Candidate name<input value={candidateName} readOnly={!!sessionId} onChange={e => setCandidateName(e.target.value)} placeholder="e.g. Aditi Sharma" /></label>
             <label>Job role<input value={role} readOnly={!!sessionId} onChange={e => setRole(e.target.value)} placeholder="e.g. Frontend Developer" /></label>
-            <label className="full">Candidate resume<textarea value={resume} readOnly={!!sessionId} onChange={e => setResume(e.target.value)} rows={5} placeholder="Paste the candidate’s resume text here — skills, experience, projects, education..." /></label>
+            <label className="full">Candidate resume (optional)<textarea value={resume} readOnly={!!sessionId} onChange={e => setResume(e.target.value)} rows={5} placeholder="Paste the candidate’s resume text here — skills, experience, projects, education... Leave empty to interview from the job description only." /></label>
             <label className="full">Job description<textarea value={jobDescription} readOnly={!!sessionId} onChange={e => setJobDescription(e.target.value)} rows={5} placeholder="Paste the job description — responsibilities, required skills and qualifications..." /></label>
           </div>
           <div className="mode-label">INTERVIEW FORMAT</div>
