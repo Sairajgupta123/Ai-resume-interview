@@ -1,0 +1,10 @@
+export const MAX_HINT_LEVEL: number;
+export const MAX_HINTS_PER_INTERVIEW: number;
+export const HINT_LEVEL_PENALTY: Record<number, number>;
+export const MAX_HINT_PENALTY: number;
+export function nextHintLevel(usedLevels: unknown): number | null;
+export function canRequestHint(input: { totalHintsUsed: number; usedLevelsForQuestion: number[] }): { allowed: true; level: number } | { allowed: false; reason: "interview_hint_limit" | "question_hint_limit" };
+export function calculateHintPenalty(hints: unknown): number;
+export function applyHintPenalty(score: number, penalty: number): number;
+export function summarizeHintUsage(hints: unknown): Array<{ questionId: string; highestLevel: number; hintsUsed: number }>;
+export function buildHintInstruction(level: number): string;
