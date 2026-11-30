@@ -12,8 +12,24 @@ export default function NewInterview() {
   const [inviteUrl,setInviteUrl]=useState("");
   const [copied,setCopied]=useState(false);
   const [busy,setBusy]=useState(false);
+  const [extracting,setExtracting]=useState(false);
+  const [resumeFile,setResumeFile]=useState("");
+  const [resumeNote,setResumeNote]=useState("");
   const [error,setError]=useState("");
 
+  const uploadResume=async(file:File|undefined)=>{
+    if(!file) return;
+    setExtracting(true);setError("");setResumeNote("");
+    try {
+      const form=new FormData();form.append("file",file);
+      const response=await fetch("/api/employer/resume-extract",{method:"POST",body:form});
+      const data:{text?:string;truncated?:boolean;error?:string}=await response.json().catch(()=>({}));
+      if(!response.ok||!data.text) throw new Error(data.error||"Could not read this resume file.");
+      setResume(data.text);setResumeFile(file.name);
+      setResumeNote(data.truncated?"Resume was long, so only the first 20,000 characters were kept. You can edit the text below.":"Resume text extracted. You can review and edit it below.");
+    } catch(e){setError(e instanceof Error?e.message:"Could not read this resume file.");}
+    finally{setExtracting(false);}
+  };
   const create=async(e:React.FormEvent)=>{
     e.preventDefault();setBusy(true);setError("");setInviteUrl("");setCopied(false);
     try {
@@ -31,14 +47,20 @@ export default function NewInterview() {
     finally{setBusy(false);}
   };
   return <main className="dashboard-shell">
-    <header className="dashboard-header"><a className="brand" href="/dashboard"><span className="brand-mark">M</span><span>mzobs<span className="brand-dot">.</span><small>EMPLOYER WORKSPACE</small></span></a><a className="back-link" href="/dashboard">← Dashboard</a></header>
+    <header className="dashboard-header"><a className="brand" href="/dashboard"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">EMPLOYER WORKSPACE</small></a><a className="back-link" href="/dashboard">← Dashboard</a></header>
     <section className="new-interview-card">
       <div className="eyebrow">CANDIDATE INVITATION</div><h1>Create an <em>interview.</em></h1><p>Prepare the role context and create a private invitation link for the candidate. The link expires in 72 hours.</p>
       <form onSubmit={create} className="new-interview-form">
         <label>Candidate name<input required value={candidateName} onChange={e=>setCandidateName(e.target.value)} placeholder="Candidate full name"/></label>
         <label>Candidate email<input required type="email" value={candidateEmail} onChange={e=>setCandidateEmail(e.target.value)} placeholder="candidate@example.com"/></label>
         <label className="wide">Job role<input required value={role} onChange={e=>setRole(e.target.value)} placeholder="e.g. Backend Developer"/></label>
-        <label className="wide">Candidate resume<textarea required rows={6} value={resume} onChange={e=>setResume(e.target.value)} placeholder="Paste resume text, skills, experience and projects..."/></label>
+        <div className="wide"><label>Candidate resume <small>(optional)</small></label>
+          <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap",margin:"8px 0"}}>
+            <input type="file" accept=".pdf,.docx,.txt,.md" disabled={extracting} onChange={e=>{void uploadResume(e.target.files?.[0]);e.target.value="";}}/>
+            <small>{extracting?"Reading resume…":resumeFile?`Uploaded: ${resumeFile}`:"PDF, DOCX or TXT, up to 5 MB — or paste the text below."}</small>
+          </div>
+          <textarea rows={6} value={resume} onChange={e=>setResume(e.target.value)} placeholder="Paste resume text, or upload a file above. Leave empty to interview from the job description only."/>
+          {resumeNote&&<small>{resumeNote}</small>}</div>
         <label className="wide">Job description<textarea required rows={6} value={jobDescription} onChange={e=>setJobDescription(e.target.value)} placeholder="Paste responsibilities and required skills..."/></label>
         <label className="wide">Interview format<select value={mode} onChange={e=>setMode(e.target.value)}><option value="live">Live voice and video</option><option value="recorded">Recorded interview</option></select></label>
         {error&&<p className="error-box wide">{error}</p>}
