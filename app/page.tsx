@@ -7,6 +7,10 @@ import { buildRealtimeInterviewInstructions } from "@/lib/realtime-interview-ins
 import { buildStyleGuidance } from "@/lib/interview-style-policy.mjs";
 import { CoachReport } from "./coach-report";
 import { ProgressPanel } from "./progress-panel";
+import { InterviewRoom } from "./mzia/interview-room";
+import { PreInterviewCheck } from "./mzia/pre-interview-check";
+import { INTERVIEW_STYLES, type InterviewStyleKey } from "@/lib/interview-style-policy.mjs";
+import { extractTargetSkills } from "@/lib/skill-coverage-policy.mjs";
 import { isIceCandidateForDescription } from "@/lib/signalling-policy.mjs";
 
 type ChatMessage = { role: "assistant" | "user"; content: string };
@@ -53,6 +57,8 @@ export default function Home() {
   const [interviewStyle, setInterviewStyle] = useState("professional");
   const [hints, setHints] = useState<{ level: number; text: string }[]>([]);
   const [hintBusy, setHintBusy] = useState(false);
+  const [roomView, setRoomView] = useState<"room" | "classic">("room");
+  const [focus, setFocus] = useState("");
   const [memoryConsent, setMemoryConsent] = useState(false);
   const [practiceTopics, setPracticeTopics] = useState<string[] | null>(null);
   const [hintsLeftTotal, setHintsLeftTotal] = useState<number | null>(null);
@@ -392,6 +398,8 @@ export default function Home() {
   };
 
   const speak = (text: string) => {
+    // In the Mzia studio the room speaks (natural voice, subtitles and fallbacks).
+    if (roomView === "room") return;
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
@@ -422,6 +430,7 @@ export default function Home() {
       setInviteToken("");
       const initial = [{ role: "assistant" as const, content: data.message }];
       if (history.length === 0) setHistory(initial);
+      setFocus(typeof data.focus === "string" ? data.focus : "");
       setPhase("interview");
       if (mode === "live") {
         await enableCamera(activeSessionId);
@@ -485,6 +494,7 @@ export default function Home() {
       // the exact saved interviewer response instead of creating another turn.
       pendingAnswerRef.current = null;
       setHistory(prev => [...prev, { role: "assistant", content: data.message }]);
+      setFocus(typeof data.focus === "string" ? data.focus : "");
       speak(data.message);
       if (data.done) setTerminalTurn(true);
       if (data.done || data.timeLimitReached) await finishInterview();
@@ -1076,16 +1086,49 @@ export default function Home() {
             <button className={mode === "live" ? "mode-card selected" : "mode-card"} disabled={!!sessionId} onClick={() => setMode("live")}><span className="mode-symbol">◉</span><span><b>Live interview</b><small>Two-way conversation with camera and mic</small></span><span className="radio-dot" /></button>
             <button className={mode === "recorded" ? "mode-card selected" : "mode-card"} disabled={!!sessionId} onClick={() => setMode("recorded")}><span className="mode-symbol">▣</span><span><b>Recorded interview</b><small>Capture a video recording for employer review</small></span><span className="radio-dot" /></button>
           </div>
+          {sessionId && <PreInterviewCheck sessionId={sessionId} role={role} styleLabel={INTERVIEW_STYLES[(interviewStyle in INTERVIEW_STYLES ? interviewStyle : "professional") as InterviewStyleKey].label} skills={extractTargetSkills(jobDescription, resume, 6)} />}
           {practiceTopics !== null && <div className="hint-panel"><b>Practice session</b> — {practiceTopics.length ? `focused on: ${practiceTopics.join(", ")}.` : "a fresh retake with new questions."}</div>}
           <label className="consent"><input type="checkbox" checked={memoryConsent} disabled={practiceTopics !== null} onChange={e => setMemoryConsent(e.target.checked)} /><span>Optional: remember my results from this interview, matched by the email on my invitation, so future interviews can be personalized and I can track my progress. I can still use the interview if I leave this unchecked.</span></label>
-          <label className="consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /><span>I understand that my resume, job details and interview answers are processed by xAI Grok. In live mode, microphone audio is streamed to xAI in real time for the spoken AI interview, and finalized text transcripts are saved with my interview. If I grant camera and microphone permission, audio and video recording starts automatically and is uploaded to the interview server for employer review. I can stop recording at any time. The browser temporarily saves recording segments on this device until upload succeeds, so an unfinished upload may be recoverable after a refresh. The assessment is based on my answers, not my appearance, accent or voice characteristics.</span></label>
+          <label className="consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /><span>I understand that my resume, job details and interview answers are processed by AI service providers. When I answer by voice, my microphone audio is sent to a speech-to-text provider to create a transcript (the audio is not stored by this app), the interviewer&apos;s questions are sent to a text-to-speech provider, and finalized text transcripts are saved with my interview. If I grant camera and microphone permission, audio and video recording starts automatically and is uploaded to the interview server for employer review. I can stop recording at any time. The browser temporarily saves recording segments on this device until upload succeeds, so an unfinished upload may be recoverable after a refresh. The assessment is based on my answers, not my appearance, accent or voice characteristics.</span></label>
           {error && <div className="error-box">{error}</div>}
           <button className="primary-btn" onClick={startInterview} disabled={busy}>{busy ? "Preparing interviewer..." : "Start 15-minute interview"} <span>↗</span></button>
           <p className="privacy-note">Your API key stays on the server. Candidate data is sent to Grok to generate interview questions and evaluation.</p>
         </section>
       </section>}
 
-      {phase === "interview" && <section className="interview-layout">
+      {phase === "interview" && roomView === "room" && <InterviewRoom
+        sessionId={sessionId}
+        role={role}
+        styleLabel={INTERVIEW_STYLES[(interviewStyle in INTERVIEW_STYLES ? interviewStyle : "professional") as InterviewStyleKey].label}
+        focus={focus}
+        history={history}
+        seconds={seconds}
+        limitSeconds={15 * 60}
+        busy={busy}
+        terminalTurn={terminalTurn}
+        error={error}
+        draft={draft}
+        setDraft={setDraft}
+        onSend={answer => void sendAnswer(answer)}
+        onEnd={() => void finishInterview()}
+        hints={hints}
+        hintBusy={hintBusy}
+        hintsLeftTotal={hintsLeftTotal}
+        onHint={() => void requestHint()}
+        getStream={() => streamRef.current}
+        cameraOn={cameraOn}
+        onReconnectCamera={() => void enableCamera()}
+        recording={recording}
+        recordingSaved={recordingSaved}
+        uploadingRecording={uploadingRecording}
+        onToggleRecording={toggleRecording}
+        realtimeVoiceActive={voiceStatus === "connected" || voiceStatus === "connecting"}
+        onSwitchToClassic={() => setRoomView("classic")}
+        remoteVideoRef={remoteVideoRef}
+        showRemote={mode === "live"}
+      />}
+
+      {phase === "interview" && roomView === "classic" && <section className="interview-layout">
         <div className="interview-main">
           <div className="session-heading"><div><div className="eyebrow">MZOBS AI INTERVIEWER / SESSION IN PROGRESS</div><h2>{candidateName} <span>· {role}</span></h2><small>{voiceStatus === "connected" ? "GROK REALTIME VOICE CONNECTED" : voiceStatus === "connecting" ? "CONNECTING AI VOICE…" : voiceStatus === "unavailable" ? "VOICE UNAVAILABLE · TEXT INPUT READY" : "TEXT INTERVIEW MODE"}</small></div><div className="timer"><span className="pulse" />{formatTime(seconds)} <small>/ 15:00</small></div></div>
           <div className="conversation">
@@ -1097,7 +1140,7 @@ export default function Home() {
           {hints.length > 0 && <div className="hint-panel" aria-live="polite">{hints.map(item => <p key={item.level}><b>Hint {item.level}/3:</b> {item.text}</p>)}<small>Using hints lowers your final score slightly{hintsLeftTotal !== null ? ` · ${hintsLeftTotal} hint${hintsLeftTotal === 1 ? "" : "s"} left in this interview` : ""}.</small></div>}
           <div className="answer-box"><textarea value={draft} onChange={e => setDraft(e.target.value)} placeholder={terminalTurn ? "Interview closed — generate your report below." : "Type your answer here..."} rows={3} disabled={terminalTurn || busy} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendAnswer(); } }} /><div className="answer-actions"><button className={listening ? "tool-btn active" : "tool-btn"} onClick={toggleMic} disabled={terminalTurn || voiceStatus === "connected" || voiceStatus === "connecting"}>{listening ? "■ Stop voice input" : "🎙 Use voice"}</button><button className="tool-btn" onClick={() => void requestHint()} disabled={terminalTurn || busy || hintBusy || hints.length >= 3 || !sessionId}>{hintBusy ? "Getting hint…" : hints.length >= 3 ? "No more hints" : hints.length ? "💡 Next hint" : "💡 Help me answer"}</button><span>{terminalTurn ? "Interview closed" : "Press Enter to send · Shift + Enter for new line"}</span><button className="send-btn" onClick={() => sendAnswer()} disabled={terminalTurn || busy || !draft.trim()}>Send answer ↗</button></div></div>
           {error && <div className="error-box">{error}</div>}
-          <div className="session-footer"><span>✳ AI-generated questions · Job-related evaluation only</span><button onClick={() => finishInterview() } disabled={busy}>End interview & generate report</button></div>
+          <div className="session-footer"><button onClick={() => setRoomView("room")}>Switch to Mzia studio</button><span>✳ AI-generated questions · Job-related evaluation only</span><button onClick={() => finishInterview() } disabled={busy}>End interview & generate report</button></div>
         </div>
         <aside className="side-panel">
           <div className="side-card"><div className="side-card-head"><b>Candidate camera</b><span className={cameraOn ? "live-tag" : "muted-tag"}>{cameraOn ? "CAMERA ON" : "NOT CONNECTED"}</span></div><div className="video-wrap">{cameraOn ? <video ref={videoRef} autoPlay muted playsInline /> : <div className="camera-placeholder">◉<small>Camera preview</small></div>}</div>{mode === "live" && <div className="video-wrap remote-video-wrap"><video ref={remoteVideoRef} autoPlay playsInline /><small>Employer live video · connects when employer joins</small></div>}{mode === "live" && <button className="outline-btn" onClick={() => void reconnectLiveVoice()} disabled={voiceStatus === "connected" || voiceStatus === "connecting"}>{voiceStatus === "connecting" ? "Reconnecting live voice…" : "Reconnect live voice"}</button>}<button className="outline-btn" onClick={() => void enableCamera()} disabled={voiceStatus === "connected" || voiceStatus === "connecting"}>{cameraOn ? "Reconnect camera" : "Enable camera & mic"}</button>{recoverableRecording && !recordingSaved && <div className="privacy-note"><b>Unfinished recording found on this device.</b><p>Your saved video segments can be uploaded to this interview.</p><button className="outline-btn" onClick={() => void recoverSavedRecording()} disabled={uploadingRecording}>Recover saved recording</button></div>}<button className={recording ? "record-btn recording" : "record-btn"} onClick={toggleRecording} disabled={uploadingRecording || recordingSaved || recoverableRecording}>{recording ? "■ Stop & save recording" : recordingSaved ? "✓ Recording saved" : "● Start video recording"}</button>{uploadingRecording && <p className="privacy-note">Saving recording to the interview server…</p>}{recordingSaved && <p className="privacy-note">✓ Recording saved for employer review.</p>}</div>
