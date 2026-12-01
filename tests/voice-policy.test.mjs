@@ -55,3 +55,16 @@ test("only supported audio types are accepted", () => {
   assert.equal(audioExtension("audio/ogg;codecs=opus"), "ogg");
   assert.equal(audioExtension("audio/webm"), "webm");
 });
+
+test("browser fallback prefers natural English voices and avoids robotic ones", async () => {
+  const { pickBestBrowserVoice } = await import("../lib/voice-policy.mjs");
+  const voices = [
+    { name: "eSpeak English", lang: "en-US", localService: true },
+    { name: "Microsoft David - English (United States)", lang: "en-US", localService: true },
+    { name: "Microsoft Aria Online (Natural) - English (United States)", lang: "en-US", localService: false },
+    { name: "Hindi voice", lang: "hi-IN", localService: true }
+  ];
+  assert.match(pickBestBrowserVoice(voices).name, /Aria/);
+  assert.equal(pickBestBrowserVoice([{ name: "Hindi", lang: "hi-IN" }]), null);
+  assert.equal(pickBestBrowserVoice(undefined), null);
+});

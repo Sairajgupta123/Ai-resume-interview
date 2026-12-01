@@ -8,3 +8,4 @@ export function classifyTtsError(status: number, bodyText: unknown): TtsErrorRea
 export function cleanTranscript(text: unknown, segments?: Array<{ text?: string; no_speech_prob?: number; avg_logprob?: number }>): string;
 export function isAllowedAudioType(type: unknown): boolean;
 export function audioExtension(type: unknown): "ogg" | "m4a" | "mp3" | "wav" | "webm";
+export function pickBestBrowserVoice<T extends { name?: string; lang: string; localService?: boolean }>(voices: readonly T[]): T | null;
