@@ -41,3 +41,21 @@ The overall score is the model's holistic 0-100 assessment of demonstrated job-r
 - Company and round simulator, which would need verified company interview data.
 - Completion tracking for improvement-plan items.
 - Route-level automated tests; behaviour was verified with scripted end-to-end runs against a real provider.
+
+## Mzia interview studio (voice and room)
+
+The candidate interview opens in a full-screen studio with the AI interviewer **Mzia**. The previous chat layout is still available from the **More** menu ("Switch to text view").
+
+- **Voice out:** each question is split into short sentences (a provider limit of 200 characters) and spoken one chunk at a time, prefetching the next while the current one plays. Natural voice comes from the server route `POST /api/sessions/[id]/voice/speak` (Groq Orpheus). If it is unavailable the room falls back to the best English voice the browser offers, and finally to subtitles only.
+- **Voice in:** the candidate records an answer, `POST /api/sessions/[id]/voice/transcribe` (Groq Whisper) returns text, and the candidate reviews and edits it before sending. Audio is processed in memory and never stored; silence and noise are filtered so the model cannot invent an answer.
+- **Capabilities:** `GET /api/sessions/[id]/voice/capabilities` probes the voice provider (cached) so the room and the pre-interview check know which mode is active.
+- **Avatar:** an illustrated portrait with idle, listening, speaking and thinking states. The mouth follows the real loudness of the natural voice (an approximation, not phoneme-accurate lip-sync) and uses a gentle motion with browser voices. To use a licensed photo instead, add `public/avatars/mzia.webp` (or `.jpg`/`.png`); the photo gets the same breathing and state treatment but no lip movement.
+- **Subtitles, replay, mute, volume, microphone and text mode** are always available. Animations respect `prefers-reduced-motion`.
+
+### Setup for the natural voice
+
+1. In the Groq console playground, open the model `canopylabs/orpheus-v1-english` once and accept its terms. Until then `speak` returns 503 and the room uses the browser voice. The server logs `voice_tts_unavailable` with the reason.
+2. Optional: `VOICE_TTS_VOICE` (default `hannah`; choose another voice from the model's list if you prefer), `VOICE_TTS_MODEL`, `VOICE_STT_MODEL`, `VOICE_PROVIDER=none` to disable server voice.
+3. The consent text now says audio goes to speech-to-text and question text to text-to-speech providers; update it if you change providers.
+
+The xAI realtime voice path is unchanged and is used instead of Mzia's voice whenever it is connected.
