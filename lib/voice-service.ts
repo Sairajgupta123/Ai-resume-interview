@@ -30,6 +30,12 @@ function resolveProvider(): "groq" | "none" {
   return "none";
 }
 
+// The voice provider may use its own key (VOICE_API_KEY), for example when the speech
+// model's terms were accepted in a different provider organization than the chat key's.
+function voiceApiKey() {
+  return process.env.VOICE_API_KEY?.trim() || process.env.XAI_API_KEY || "";
+}
+
 function audioBase() {
   return (process.env.LLM_API_URL || "https://api.groq.com/openai/v1/chat/completions").replace(/\/chat\/completions\/?$/, "");
 }
@@ -39,13 +45,13 @@ const ttsVoice = () => process.env.VOICE_TTS_VOICE || "hannah";
 const sttModel = () => process.env.VOICE_STT_MODEL || "whisper-large-v3-turbo";
 
 export async function synthesizeSpeech(text: string): Promise<SpeechResult> {
-  if (resolveProvider() !== "groq" || !process.env.XAI_API_KEY) return { ok: false, reason: "disabled" };
+  if (resolveProvider() !== "groq" || !voiceApiKey()) return { ok: false, reason: "disabled" };
   const input = text.trim();
   if (!input || input.length > MAX_SPEECH_CHARS) return { ok: false, reason: "text_too_long" };
   try {
     const response = await fetch(`${audioBase()}/audio/speech`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.XAI_API_KEY}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${voiceApiKey()}` },
       body: JSON.stringify({ model: ttsModel(), voice: ttsVoice(), input, response_format: "wav" }),
       cache: "no-store",
       signal: AbortSignal.timeout(TTS_TIMEOUT_MS)
@@ -67,7 +73,7 @@ let loggedProbeFailure = false;
 // natural voice works before the interview starts. Failures are cached briefly.
 export async function getVoiceCapabilities(): Promise<VoiceCapabilities> {
   const provider = resolveProvider();
-  if (provider === "none" || !process.env.XAI_API_KEY) {
+  if (provider === "none" || !voiceApiKey()) {
     return { provider: "none", tts: false, stt: false, voice: null };
   }
   if (probe && Date.now() - probe.at < probe.ttl) return probe.capabilities;
@@ -94,7 +100,7 @@ export async function getVoiceCapabilities(): Promise<VoiceCapabilities> {
 }
 
 export async function transcribeAudio(file: Blob, mimeType: string): Promise<{ ok: true; text: string } | { ok: false; reason: "disabled" | "unavailable" | "rate_limited" }> {
-  if (resolveProvider() !== "groq" || !process.env.XAI_API_KEY) return { ok: false, reason: "disabled" };
+  if (resolveProvider() !== "groq" || !voiceApiKey()) return { ok: false, reason: "disabled" };
   try {
     const form = new FormData();
     form.append("file", file, `answer.${audioExtension(mimeType)}`);
@@ -104,7 +110,7 @@ export async function transcribeAudio(file: Blob, mimeType: string): Promise<{ o
     form.append("temperature", "0");
     const response = await fetch(`${audioBase()}/audio/transcriptions`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${process.env.XAI_API_KEY}` },
+      headers: { Authorization: `Bearer ${voiceApiKey()}` },
       body: form,
       cache: "no-store",
       signal: AbortSignal.timeout(STT_TIMEOUT_MS)
