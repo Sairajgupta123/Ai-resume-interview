@@ -1,0 +1,10 @@
+export const MAX_SPEECH_CHARS: number;
+export const MAX_AUDIO_BYTES: number;
+export const ALLOWED_AUDIO_TYPES: string[];
+export type TtsErrorReason = "terms_not_accepted" | "auth" | "rate_limited" | "model_unavailable" | "invalid_voice" | "unavailable";
+export function toSpokenText(value: unknown): string;
+export function splitIntoSpeechChunks(value: unknown, maxChars?: number): string[];
+export function classifyTtsError(status: number, bodyText: unknown): TtsErrorReason;
+export function cleanTranscript(text: unknown, segments?: Array<{ text?: string; no_speech_prob?: number; avg_logprob?: number }>): string;
+export function isAllowedAudioType(type: unknown): boolean;
+export function audioExtension(type: unknown): "ogg" | "m4a" | "mp3" | "wav" | "webm";
