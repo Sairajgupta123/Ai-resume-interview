@@ -1,4 +1,6 @@
+import type { ReactNode } from "react";
 import { TIMELINE_FLAG_LABELS } from "@/lib/answer-timeline-policy.mjs";
+import { PlanTracker } from "./plan-tracker";
 
 type Rec = Record<string, unknown>;
 const rec = (value: unknown): Rec | null => (value && typeof value === "object" && !Array.isArray(value) ? (value as Rec) : null);
@@ -11,9 +13,19 @@ function formatSeconds(value: number | null) {
   return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
 }
 
+// One improvement-plan item; `control` lets the candidate view add a done checkbox.
+export function PlanItem({ item, control }: { item: Rec; control?: ReactNode }) {
+  return <div className="coach-item">
+    {control}<b>{str(item.topic)}</b> <span className={`status-chip priority-${str(item.priority)}`}>{str(item.priority)} priority</span>
+    <p>{str(item.practice)}</p>
+    <small>{num(item.estimatedMinutes) !== null ? `About ${num(item.estimatedMinutes)} min · ` : ""}{str(item.reassessment) ? `Re-test: ${str(item.reassessment)}` : ""}</small>
+    {Array.isArray(item.relatedQuestions) && item.relatedQuestions.length > 0 && <ul>{item.relatedQuestions.map((q, i) => <li key={i}>{String(q)}</li>)}</ul>}
+  </div>;
+}
+
 // Renders the coaching sections of a saved report. Older reports (without
-// these sections) simply render nothing extra.
-export function CoachReport({ report }: { report: unknown }) {
+// these sections) simply render nothing extra. Pass planSessionId only in the candidate view to let them tick items off.
+export function CoachReport({ report, planSessionId }: { report: unknown; planSessionId?: string }) {
   const data = rec(report);
   if (!data) return null;
   const coach = rec(data.coach);
@@ -80,12 +92,7 @@ export function CoachReport({ report }: { report: unknown }) {
 
     {plan.length > 0 && <div className="report-card coach-card">
       <h3>Improvement plan</h3>
-      {plan.map((item, index) => <div className="coach-item" key={index}>
-        <b>{str(item.topic)}</b> <span className={`status-chip priority-${str(item.priority)}`}>{str(item.priority)} priority</span>
-        <p>{str(item.practice)}</p>
-        <small>{num(item.estimatedMinutes) !== null ? `About ${num(item.estimatedMinutes)} min · ` : ""}{str(item.reassessment) ? `Re-test: ${str(item.reassessment)}` : ""}</small>
-        {Array.isArray(item.relatedQuestions) && item.relatedQuestions.length > 0 && <ul>{item.relatedQuestions.map((q, i) => <li key={i}>{String(q)}</li>)}</ul>}
-      </div>)}
+      {planSessionId ? <PlanTracker sessionId={planSessionId} plan={plan} /> : plan.map((item, index) => <PlanItem key={index} item={item} />)}
     </div>}
 
     {timeline.length > 0 && <div className="report-card coach-card">
