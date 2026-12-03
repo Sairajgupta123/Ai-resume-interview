@@ -42,12 +42,16 @@ The overall score is the model's holistic 0-100 assessment of demonstrated job-r
 
 In the candidate report each improvement-plan item has a checkbox. Ticks are stored per interview in `PlanItemCompletion` (position in the saved report, so the report itself is never rewritten) and survive a refresh. `GET/PUT /api/sessions/[id]/plan` is candidate-session only, validates the item position against the report, and is idempotent. The employer dashboard does not show or use it. Apply the schema (`prisma db push`) to create the new table.
 
+## Route tests
+
+`npm run test:routes` loads the real route handlers (`tests/routes/*.test.mjs`) through a small resolve hook (`tests/helpers/`) that maps the `@/` alias and `.ts` imports, and gives each test file its own throwaway SQLite database. It never uses `DATABASE_URL` from `.env`. `npm test` runs the unit tests and then the route tests.
+
 ## Not implemented yet
 
 - Verified candidate identity (accounts), required for trustworthy cross-employer history.
 - Job marketplace integration. (The job-readiness score exists as a coaching estimate; see above.)
 - Company and round simulator, which would need verified company interview data.
-- Route-level automated tests; behaviour was verified with scripted end-to-end runs against a real provider.
+- Route-level tests for the interview, voice and employer routes (the plan, progress and practice routes are covered). Provider-backed behaviour was verified with scripted end-to-end runs against a real provider.
 
 ## Mzia interview studio (voice and room)
 
