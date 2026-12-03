@@ -21,3 +21,13 @@ export function calculateAchievements(completedScores: unknown, summary: History
 export function pickPracticeTopics(summary: HistorySummary | null | undefined, mode: unknown, customSkill?: unknown): { ok: true; topics: string[] } | { ok: false; reason: "invalid_custom_skill" | "unknown_mode" | "no_weak_topics" };
 export function canCreatePractice(practiceCreatedInLast24h: number): boolean;
 export function buildMemoryGuidance(input: { summary?: HistorySummary | null; level?: { name: string } | null; previousQuestions?: unknown; practiceFocus?: unknown }): string;
+export const READINESS_MIN_FULL_INTERVIEWS: number;
+export type JobReadiness =
+  | { ready: false; fullInterviews: number; needed: number; message: string }
+  | {
+      ready: true; score: number; band: "Job ready" | "Almost ready" | "Building" | "Early stage";
+      confidence: "low" | "medium" | "high"; fullInterviews: number;
+      components: { performance: number; skillCoverage: number; momentum: number };
+      focusAreas: string[];
+    };
+export function calculateJobReadiness(interviews: unknown, summary: HistorySummary | null | undefined): JobReadiness;
