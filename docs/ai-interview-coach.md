@@ -38,12 +38,15 @@ The overall score is the model's holistic 0-100 assessment of demonstrated job-r
 
 `calculateJobReadiness` in `lib/candidate-memory-policy.mjs` gives a 0-100 coaching estimate on the progress panel. It needs at least 2 full (non-practice) consented interviews; before that it shows how many more are needed. Weights: performance 60% (last three full scores, newest weighted most), skill coverage 25% (share of topics at 60+), momentum 15% (change between the last two scores). Bands: Job ready 80+, Almost ready 65+, Building 45+, Early stage below. Confidence is low/medium/high at 2, 3 and 5+ full interviews. It is not a hiring prediction and is not shown to employers.
 
+## Improvement-plan tracking
+
+In the candidate report each improvement-plan item has a checkbox. Ticks are stored per interview in `PlanItemCompletion` (position in the saved report, so the report itself is never rewritten) and survive a refresh. `GET/PUT /api/sessions/[id]/plan` is candidate-session only, validates the item position against the report, and is idempotent. The employer dashboard does not show or use it. Apply the schema (`prisma db push`) to create the new table.
+
 ## Not implemented yet
 
 - Verified candidate identity (accounts), required for trustworthy cross-employer history.
 - Job marketplace integration. (The job-readiness score exists as a coaching estimate; see above.)
 - Company and round simulator, which would need verified company interview data.
-- Completion tracking for improvement-plan items.
 - Route-level automated tests; behaviour was verified with scripted end-to-end runs against a real provider.
 
 ## Mzia interview studio (voice and room)
