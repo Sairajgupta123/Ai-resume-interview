@@ -47,6 +47,7 @@ model Interview {
   signals         InterviewSignal[]
   hints           InterviewHint[]
   topicResults    InterviewTopicResult[]
+  planCompletions PlanItemCompletion[]
   @@index([createdAt])
   @@index([createdAt, id])
   @@index([status, createdAt])
@@ -85,6 +86,17 @@ model InterviewTopicResult {
 
   @@unique([interviewId, kind, name])
   @@index([interviewId])
+}
+
+// Candidate-ticked improvement-plan items, identified by position in the saved report.
+model PlanItemCompletion {
+  id          String    @id @default(cuid())
+  interviewId String
+  itemIndex   Int
+  completedAt DateTime  @default(now())
+  interview   Interview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+
+  @@unique([interviewId, itemIndex])
 }
 
 model LoginAttempt {
