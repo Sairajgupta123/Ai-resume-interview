@@ -34,10 +34,14 @@ The overall score is the model's holistic 0-100 assessment of demonstrated job-r
 - The per-interview AI rate limiter is in memory. Use a shared store when running more than one instance.
 - Provider rate limits (HTTP 429) are retried once after a short wait; persistent limits surface as a retryable error to the candidate.
 
+## Job-readiness score
+
+`calculateJobReadiness` in `lib/candidate-memory-policy.mjs` gives a 0-100 coaching estimate on the progress panel. It needs at least 2 full (non-practice) consented interviews; before that it shows how many more are needed. Weights: performance 60% (last three full scores, newest weighted most), skill coverage 25% (share of topics at 60+), momentum 15% (change between the last two scores). Bands: Job ready 80+, Almost ready 65+, Building 45+, Early stage below. Confidence is low/medium/high at 2, 3 and 5+ full interviews. It is not a hiring prediction and is not shown to employers.
+
 ## Not implemented yet
 
 - Verified candidate identity (accounts), required for trustworthy cross-employer history.
-- Job marketplace integration and the job-readiness score.
+- Job marketplace integration. (The job-readiness score exists as a coaching estimate; see above.)
 - Company and round simulator, which would need verified company interview data.
 - Completion tracking for improvement-plan items.
 - Route-level automated tests; behaviour was verified with scripted end-to-end runs against a real provider.
