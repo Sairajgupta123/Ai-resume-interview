@@ -12,6 +12,9 @@ type Progress = {
   repeatedWeakTopics?: string[];
   level?: { level: number; name: string; focus: string; nextLevel: { level: number; name: string; requirement: string | null } | null };
   achievements?: Array<{ id: string; title: string; earned: boolean; rule: string }>;
+  readiness?:
+    | { ready: false; message: string }
+    | { ready: true; score: number; band: string; confidence: string; fullInterviews: number; components: { performance: number; skillCoverage: number; momentum: number }; focusAreas: string[] };
   practice?: { canStart: boolean; remainingToday: number; hasWeakTopics: boolean; hasRepeatedMistakes: boolean };
 };
 
@@ -65,6 +68,17 @@ export function ProgressPanel({ sessionId }: { sessionId: string }) {
     <h3>Your progress</h3>
     {progress.level && <p className="coach-line"><b>Level {progress.level.level}: {progress.level.name}</b> — {progress.level.focus}.{progress.level.nextLevel ? <> Next: <b>{progress.level.nextLevel.name}</b>. {progress.level.nextLevel.requirement}</> : " You have reached the top level."}</p>}
     <p className="coach-line">{progress.interviewsCompleted} interview{progress.interviewsCompleted === 1 ? "" : "s"} remembered. Levels and achievements are earned from your scores, not just from completing interviews.</p>
+
+    {progress.readiness && <div className="readiness-card">
+      <h4>Job readiness</h4>
+      {progress.readiness.ready ? <>
+        <p className="coach-line"><b>{progress.readiness.score}/100 · {progress.readiness.band}</b> <small>({progress.readiness.confidence} confidence, based on {progress.readiness.fullInterviews} full interviews)</small></p>
+        <div className="score-track"><span style={{ width: `${progress.readiness.score}%` }} /></div>
+        <small>Performance {progress.readiness.components.performance} · Skill coverage {progress.readiness.components.skillCoverage} · Momentum {progress.readiness.components.momentum}</small>
+        {progress.readiness.focusAreas.length > 0 && <p className="coach-line">Focus next on: {progress.readiness.focusAreas.join(", ")}.</p>}
+        <small>This is a coaching estimate from your own interview results. It is not a hiring prediction or a guarantee.</small>
+      </> : <p>{progress.readiness.message}</p>}
+    </div>}
 
     {progress.interviews && progress.interviews.length > 1 && <div className="progress-history" aria-label="Overall score over time">
       {progress.interviews.map((item, index) => <div className="progress-bar" key={index} title={`${new Date(item.date).toLocaleDateString()} · ${item.role}${item.isPractice ? " · practice" : ""}`}>
