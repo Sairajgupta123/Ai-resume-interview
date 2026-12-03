@@ -77,7 +77,7 @@ export function ProgressPanel({ sessionId }: { sessionId: string }) {
         <small>Performance {progress.readiness.components.performance} · Skill coverage {progress.readiness.components.skillCoverage} · Momentum {progress.readiness.components.momentum}</small>
         {progress.readiness.focusAreas.length > 0 && <p className="coach-line">Focus next on: {progress.readiness.focusAreas.join(", ")}.</p>}
         <small>This is a coaching estimate from your own interview results. It is not a hiring prediction or a guarantee.</small>
-      </> : <p>{progress.readiness.message}</p>}
+      </> : <p className="coach-line">{progress.readiness.message}</p>}
     </div>}
 
     {progress.interviews && progress.interviews.length > 1 && <div className="progress-history" aria-label="Overall score over time">
