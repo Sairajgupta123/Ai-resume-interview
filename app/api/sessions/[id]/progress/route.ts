@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getCandidateInvitationToken, hasValidCandidateSession } from "@/lib/invitation";
 import { loadCandidateHistory } from "@/lib/candidate-memory-service";
-import { MAX_PRACTICE_PER_DAY, normalizeCandidateEmail } from "@/lib/candidate-memory-policy.mjs";
+import { MAX_PRACTICE_PER_DAY, calculateJobReadiness, normalizeCandidateEmail } from "@/lib/candidate-memory-policy.mjs";
 
 export const runtime = "nodejs";
 
@@ -48,6 +48,7 @@ export async function GET(request: NextRequest, context: Context) {
       repeatedWeakTopics: history.summary.repeatedWeak.map(topic => topic.name),
       level: history.level,
       achievements: history.achievements,
+      readiness: calculateJobReadiness(history.interviews, history.summary),
       practice: {
         canStart: interview.status === "completed",
         remainingToday: Math.max(0, MAX_PRACTICE_PER_DAY - practiceToday),
