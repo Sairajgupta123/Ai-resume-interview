@@ -10,3 +10,4 @@ out
 *.db-journal
 
 /data/recordings/
+*.tsbuildinfo
