@@ -9,7 +9,7 @@ import { isIceCandidateForDescription } from "@/lib/signalling-policy.mjs";
 type Item = { id: string; candidateName: string; role: string; mode: string; status: string; overallScore: number | null; recommendation: string | null; employerDecision: string | null; durationSeconds: number; createdAt: string };
 type Detail = Item & { candidateEmail?: string | null; resumeText: string; jobDescription: string; hasRecording: boolean; reportJson: string | null; employerNotes: string | null; decisionAt: string | null; decisionHistory: { id: string; decision: string; notes: string | null; createdAt: string }[]; messages: { role: string; content: string }[] };
 
-export default function Dashboard() {
+export default function MziaDashboard() {
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(true);
   const [username, setUsername] = useState("admin");
@@ -566,12 +566,12 @@ export default function Dashboard() {
   };
   const date = (v: string) => new Date(v).toLocaleString();
 
-  if (checking) return <main className="dashboard-shell"><p>Loading secure dashboard…</p></main>;
+  if (checking) return <main className="dashboard-shell"><p>Loading secure MZIA…</p></main>;
   if (!authenticated) return <main className="login-shell"><form className="login-card" onSubmit={login}><a className="brand" href="/"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">EMPLOYER WORKSPACE</small></a><div className="eyebrow">SECURE ACCESS</div><h1>Welcome back.</h1><p>Sign in to review candidate interviews and AI-generated evidence.</p><label>Username<input value={username} onChange={e=>setUsername(e.target.value)} autoComplete="username" /></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete="current-password" /></label>{error && <div className="error-box">{error}</div>}<button className="primary-btn">Sign in <span>↗</span></button><a className="back-link" href="/">← Back to interview setup</a></form></main>;
 
   return <main className="dashboard-shell">
     <header className="dashboard-header"><a className="brand" href="/"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">EMPLOYER WORKSPACE</small></a><div className="header-actions"><span className="secure"><i/> Signed in</span><button className="outline-btn" onClick={logout}>Sign out</button></div></header>
-    <section className="dashboard-title"><div><div className="eyebrow">HIRING INTELLIGENCE</div><h1>Interview <em>overview.</em></h1><p>Review candidate conversations, role alignment and evidence-backed AI reports.</p></div><a className="primary-link" href="/dashboard/new">＋ Invite candidate</a></section>
+    <section className="dashboard-title"><div><div className="eyebrow">HIRING INTELLIGENCE</div><h1>Interview <em>overview.</em></h1><p>Review candidate conversations, role alignment and evidence-backed AI reports.</p></div><a className="primary-link" href="/mzia/new">＋ Invite candidate</a></section>
     <div className="metric-row"><div className="metric"><small>TOTAL INTERVIEWS</small><strong>{analytics ? analytics.total : items.length}</strong></div><div className="metric"><small>COMPLETED</small><strong>{analytics ? analytics.completed : items.filter(x=>x.status==="completed").length}</strong></div><div className="metric"><small>AVERAGE SCORE</small><strong>{analytics ? (analytics.averageScore ?? "—") : (items.filter(x=>x.overallScore!==null).length ? Math.round(items.reduce((a,x)=>a+(x.overallScore||0),0)/items.filter(x=>x.overallScore!==null).length) : "—")}</strong></div></div>
     <section className="analytics-section">
       <div className="analytics-heading"><div><div className="eyebrow">WORKFORCE INSIGHTS</div><h2>Hiring analytics.</h2><p>Operational trends from interview activity and employer decisions.</p></div><span className="analytics-updated">Live from interview records</span></div>
