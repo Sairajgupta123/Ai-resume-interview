@@ -1059,7 +1059,7 @@ export default function Home() {
     <main className="shell">
       <header className="topbar">
         <a className="brand" href="#"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">AI INTERVIEW STUDIO</small></a>
-        <div className="topbar-right"><span className="secure"><i /> Secure interview workspace</span><a className="avatar" href="/dashboard" aria-label="Employer dashboard">HR</a></div>
+        <div className="topbar-right"><span className="secure"><i /> Secure interview workspace</span><a className="avatar" href="/mzia" aria-label="Employer MZIA">HR</a></div>
       </header>
 
       {phase === "setup" && <section className="setup-layout">
