@@ -172,8 +172,8 @@ export function useMziaVoice(sessionId: string, enabled = true) {
       await new Promise<void>(resolve => {
         const utterance = new SpeechSynthesisUtterance(parts[i]);
         if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
-        utterance.rate = 0.94;
-        utterance.pitch = 1;
+        utterance.rate = 0.9;
+        utterance.pitch = 1.08;
         utterance.volume = mutedRef.current ? 0 : volumeRef.current;
         utterance.onend = () => resolve();
         utterance.onerror = () => resolve();
