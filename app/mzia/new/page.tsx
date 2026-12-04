@@ -49,7 +49,7 @@ export default function NewInterview() {
     finally{setBusy(false);}
   };
   return <main className="dashboard-shell">
-    <header className="dashboard-header"><a className="brand" href="/dashboard"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">EMPLOYER WORKSPACE</small></a><a className="back-link" href="/dashboard">← Dashboard</a></header>
+    <header className="dashboard-header"><a className="brand" href="/mzia"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">EMPLOYER WORKSPACE</small></a><a className="back-link" href="/mzia">← MZIA</a></header>
     <section className="new-interview-card">
       <div className="eyebrow">CANDIDATE INVITATION</div><h1>Create an <em>interview.</em></h1><p>Prepare the role context and create a private invitation link for the candidate. The link expires in 72 hours.</p>
       <form onSubmit={create} className="new-interview-form">
