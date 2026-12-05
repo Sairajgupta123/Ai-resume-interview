@@ -94,9 +94,15 @@ export function MziaAvatar({ state, level = 0 }: Props) {
               <path d="M164 350L200 402L170 452L128 392Z" fill="#1c2d4d" />
               <path d="M236 350L200 402L230 452L272 392Z" fill="#1c2d4d" />
               <path d="M164 350L200 402L170 452M236 350L200 402L230 452" fill="none" stroke="#0b1424" strokeWidth="1.6" opacity="0.5" />
+              {/* lapel edge light, shoulder rim light and a small pendant */}
+              <path d="M160 354L126 394" fill="none" stroke="#5c78ad" strokeWidth="1.4" opacity="0.45" strokeLinecap="round" />
+              <path d="M240 354L274 394" fill="none" stroke="#5c78ad" strokeWidth="1.4" opacity="0.45" strokeLinecap="round" />
+              <path d="M44 440C60 400 100 376 150 358" fill="none" stroke="#6d89bf" strokeWidth="2" opacity="0.28" strokeLinecap="round" />
+              <path d="M184 346Q200 372 216 346" fill="none" stroke="#e9c46a" strokeWidth="1.2" opacity="0.8" />
+              <circle cx="200" cy="372" r="3.2" fill="#e9c46a" />
               </g>
 
-              <g className="mzia-head">
+              <g className="mzia-head" style={{ translate: `0 ${mouth * 2.2}px` }}>
                 {/* soft shadow the chin casts on the neck */}
                 <ellipse cx="200" cy="288" rx="36" ry="9" fill="#8a5a46" opacity="0.28" />
                 {/* ears */}
@@ -137,11 +143,17 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                 {/* nose */}
                 <path d="M200 192Q195 218 187 226Q200 233 213 226Q205 218 200 192Z" fill="#b87a62" opacity="0.2" />
                 <path d="M190 228Q200 234 210 228" fill="none" stroke="#a96a54" strokeWidth="1.6" strokeLinecap="round" opacity="0.5" />
+                {/* nose bridge and tip highlight */}
+                <path d="M203 196Q205 212 205 222" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.14" />
+                <ellipse cx="202" cy="224" rx="5" ry="3" fill="#fff" opacity="0.14" />
+                {/* outer lash flicks */}
+                <path d="M153 186Q148 184 145 179M247 186Q252 184 255 179" fill="none" stroke="#3a261d" strokeWidth="2.2" strokeLinecap="round" />
 
                 {/* mouth: cavity opens with Mzia's voice level */}
                 <g className="mzia-mouth" style={{ transform: `scaleX(${1 - mouth * 0.14})`, transformOrigin: "200px 248px" }}>
                   <ellipse cx="200" cy={249} rx={12 + mouth * 3} ry={0.6 + mouth * 9} fill="#4a1d21" opacity={mouth > 0.04 ? 1 : 0} />
                   <path d="M176 247Q189 238.5 200 242.5Q211 238.5 224 247Q200 253 176 247Z" fill="#c4635f" />
+                  <path d="M190 242.6Q200 240.6 210 242.6" fill="none" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity="0.22" />
                   <path style={{ transform: `translateY(${mouth * 8}px)` }} d="M180 248Q200 269 220 248Q200 256 180 248Z" fill="#d9807a" />
                   {mouth <= 0.04 && <path d="M177 247Q200 258 223 247" fill="none" stroke="#a84a4a" strokeWidth="1.4" strokeLinecap="round" opacity="0.55" />}
                 </g>
