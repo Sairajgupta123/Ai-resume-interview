@@ -97,6 +97,8 @@ export function MziaAvatar({ state, level = 0 }: Props) {
               </g>
 
               <g className="mzia-head">
+                {/* soft shadow the chin casts on the neck */}
+                <ellipse cx="200" cy="288" rx="36" ry="9" fill="#8a5a46" opacity="0.28" />
                 {/* ears */}
                 <ellipse cx="127" cy="196" rx="9" ry="16" fill="#e0aa8a" />
                 <ellipse cx="273" cy="196" rx="9" ry="16" fill="#e0aa8a" />
@@ -105,6 +107,7 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                 {/* face */}
                 <path d="M126 178C126 112 166 82 200 82C234 82 274 112 274 178C274 232 240 282 200 284C160 282 126 232 126 178Z" fill={`url(#${uid}-skin)`} />
                 <path d="M126 178C126 112 166 82 200 82C234 82 274 112 274 178C274 232 240 282 200 284C160 282 126 232 126 178Z" fill={`url(#${uid}-light)`} />
+                <path d="M126 178C126 232 160 282 200 284C240 282 274 232 274 178C268 236 236 270 200 272C164 270 132 236 126 178Z" fill="#b8795f" opacity="0.14" />
                 <ellipse cx="152" cy="226" rx="22" ry="13" fill={`url(#${uid}-cheek)`} />
                 <ellipse cx="248" cy="226" rx="22" ry="13" fill={`url(#${uid}-cheek)`} />
 
@@ -125,6 +128,7 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                         <circle cx={cx - 2.6} cy="185.4" r="1.9" fill="#fff" opacity="0.9" />
                       </g>
                       <path d={`M${cx - 17} 188Q${cx} 174 ${cx + 17} 188`} fill="none" stroke="#3a261d" strokeWidth="2.6" strokeLinecap="round" />
+                      <path d={`M${cx - 14} 178Q${cx} 168.5 ${cx + 14} 178`} fill="none" stroke="#b98468" strokeWidth="1.3" strokeLinecap="round" opacity="0.45" />
                       <path d={`M${cx - 15} 191Q${cx} 199 ${cx + 15} 191`} fill="none" stroke="#b98468" strokeWidth="1.2" opacity="0.5" />
                     </g>
                   ))}
@@ -135,7 +139,7 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                 <path d="M190 228Q200 234 210 228" fill="none" stroke="#a96a54" strokeWidth="1.6" strokeLinecap="round" opacity="0.5" />
 
                 {/* mouth: cavity opens with Mzia's voice level */}
-                <g className="mzia-mouth">
+                <g className="mzia-mouth" style={{ transform: `scaleX(${1 - mouth * 0.14})`, transformOrigin: "200px 248px" }}>
                   <ellipse cx="200" cy={249} rx={12 + mouth * 3} ry={0.6 + mouth * 9} fill="#4a1d21" opacity={mouth > 0.04 ? 1 : 0} />
                   <path d="M176 247Q189 238.5 200 242.5Q211 238.5 224 247Q200 253 176 247Z" fill="#c4635f" />
                   <path style={{ transform: `translateY(${mouth * 8}px)` }} d="M180 248Q200 269 220 248Q200 256 180 248Z" fill="#d9807a" />
@@ -145,6 +149,8 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                 {/* hair in front: soft side parting */}
                 <path d="M120 184C112 108 156 56 208 56C256 56 292 104 280 186C274 138 246 112 218 106C196 134 154 146 120 184Z" fill={`url(#${uid}-hair)`} />
                 <path d="M214 100C238 104 262 122 272 160" fill="none" stroke="#6b4a38" strokeWidth="2" opacity="0.5" strokeLinecap="round" />
+                <path d="M232 70C258 84 274 110 278 146" fill="none" stroke="#8a6350" strokeWidth="2.4" opacity="0.32" strokeLinecap="round" />
+                <path d="M150 112C166 84 190 68 214 64" fill="none" stroke="#8a6350" strokeWidth="2.2" opacity="0.3" strokeLinecap="round" />
                 <path d="M170 92C150 104 134 128 130 158" fill="none" stroke="#6b4a38" strokeWidth="2" opacity="0.4" strokeLinecap="round" />
               </g>
             </g>
