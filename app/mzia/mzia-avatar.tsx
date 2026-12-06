@@ -154,6 +154,8 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                   <ellipse cx="200" cy={249} rx={12 + mouth * 3} ry={0.6 + mouth * 9} fill="#4a1d21" opacity={mouth > 0.04 ? 1 : 0} />
                   <path d="M176 247Q189 238.5 200 242.5Q211 238.5 224 247Q200 253 176 247Z" fill="#c4635f" />
                   <path d="M190 242.6Q200 240.6 210 242.6" fill="none" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity="0.22" />
+                  {/* soft shadow under the lower lip */}
+                  <ellipse cx="200" cy="266" rx="11" ry="3" fill="#a9695a" opacity="0.18" />
                   <path style={{ transform: `translateY(${mouth * 8}px)` }} d="M180 248Q200 269 220 248Q200 256 180 248Z" fill="#d9807a" />
                   {mouth <= 0.04 && <path d="M177 247Q200 258 223 247" fill="none" stroke="#a84a4a" strokeWidth="1.4" strokeLinecap="round" opacity="0.55" />}
                 </g>
