@@ -164,6 +164,8 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                 <path d="M232 70C258 84 274 110 278 146" fill="none" stroke="#8a6350" strokeWidth="2.4" opacity="0.32" strokeLinecap="round" />
                 <path d="M150 112C166 84 190 68 214 64" fill="none" stroke="#8a6350" strokeWidth="2.2" opacity="0.3" strokeLinecap="round" />
                 <path d="M170 92C150 104 134 128 130 158" fill="none" stroke="#6b4a38" strokeWidth="2" opacity="0.4" strokeLinecap="round" />
+                {/* fine flyaway strands along the hairline */}
+                <path d="M196 58Q188 46 176 42M214 57Q224 44 238 44M268 96Q282 90 290 78" fill="none" stroke="#3a261d" strokeWidth="1.2" opacity="0.5" strokeLinecap="round" />
               </g>
             </g>
           </svg>
