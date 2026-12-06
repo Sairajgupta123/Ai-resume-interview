@@ -31,6 +31,7 @@
 .mzia-halo{position:absolute;inset:6% -8% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(141,187,220,.38),rgba(141,150,255,.18) 55%,transparent 75%);filter:blur(18px);opacity:.55;transition:opacity .6s ease,transform .6s ease}
 .mzia-speaking .mzia-halo{opacity:.95;animation:mzia-halo 2.4s ease-in-out infinite}
 .mzia-listening .mzia-halo{opacity:.7;background:radial-gradient(closest-side,rgba(123,224,180,.32),rgba(141,187,220,.14) 55%,transparent 75%)}
+.mzia-thinking .mzia-halo{opacity:.6;background:radial-gradient(closest-side,rgba(255,212,121,.28),rgba(141,150,255,.14) 55%,transparent 75%)}
 .mzia-figure{position:relative;height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center}
 .mzia-svg,.mzia-photo{height:100%;width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
 .mzia-photo{border-radius:0;animation:mzia-breathe-photo 6s ease-in-out infinite}
