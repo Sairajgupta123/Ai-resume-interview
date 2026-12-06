@@ -131,7 +131,9 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                       <g className="mzia-iris">
                         <circle cx={cx} cy="188" r="7.6" fill="#4b3226" />
                         <circle cx={cx} cy="188" r="3.4" fill="#120b08" />
+                        <circle cx={cx} cy="188" r="7.6" fill="none" stroke="#2a1911" strokeWidth="0.9" opacity="0.7" />
                         <circle cx={cx - 2.6} cy="185.4" r="1.9" fill="#fff" opacity="0.9" />
+                        <circle cx={cx + 2.8} cy="190.6" r="0.9" fill="#fff" opacity="0.55" />
                       </g>
                       <path d={`M${cx - 17} 188Q${cx} 174 ${cx + 17} 188`} fill="none" stroke="#3a261d" strokeWidth="2.6" strokeLinecap="round" />
                       <path d={`M${cx - 14} 178Q${cx} 168.5 ${cx + 14} 178`} fill="none" stroke="#b98468" strokeWidth="1.3" strokeLinecap="round" opacity="0.45" />
