@@ -48,3 +48,12 @@ body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%
 .landing-mzia-live i{width:7px;height:7px;border-radius:50%;background:#34c38f;animation:mzia-pulse 1.6s infinite}
 .intro-foot{border-top-color:#dde1f0}
 @media (prefers-reduced-motion:reduce){.landing-mzia-live i{animation:none}.feature-row{transition:none}}
+
+/* ---- Report beauty pass ---- */
+.report-top{padding:26px 28px;border-radius:26px;background:linear-gradient(135deg,#fff,#f1f3ff 70%,#ece8ff);border:1px solid #e3e6f2;box-shadow:0 20px 50px #2a3f7a14}
+.report-top h1{background:linear-gradient(135deg,#111827 30%,#2c4a78);-webkit-background-clip:text;background-clip:text;color:transparent}
+.report-top h1 em{background:linear-gradient(120deg,#3d6fa3,#7b7fe8 60%,#b08be8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.report-hello{display:flex;align-items:center;gap:20px}
+.report-hello .mzia-avatar{flex:none;height:96px;width:96px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:linear-gradient(160deg,#c9d1ff,#9aa6ff);align-items:flex-start;box-shadow:0 0 0 3px #fff,0 10px 24px #9aa6ff66}
+.report-hello .mzia-halo,.report-hello .mzia-ring{display:none}
+.report-hello .mzia-svg{height:150%;width:auto;margin-top:6px}

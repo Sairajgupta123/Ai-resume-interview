@@ -1152,7 +1152,7 @@ export default function Home() {
       </section>}
 
       {phase === "report" && report && <section className="report-layout">
-        <div className="report-top"><div><div className="eyebrow">INTERVIEW COMPLETE / EMPLOYER REVIEW</div><h1>Interview <em>insights.</em></h1><p>{candidateName} · {role} · {formatTime(seconds)} duration</p></div><div className="report-actions"><button className="outline-btn" onClick={() => window.print()}>Print / Save PDF</button><button className="primary-btn compact" onClick={downloadReport}>Download report JSON ↧</button></div></div>
+        <div className="report-top"><div className="report-hello"><MziaAvatar state="idle" /><div><div className="eyebrow">INTERVIEW COMPLETE / EMPLOYER REVIEW</div><h1>Interview <em>insights.</em></h1><p>{candidateName} · {role} · {formatTime(seconds)} duration</p></div></div><div className="report-actions"><button className="outline-btn" onClick={() => window.print()}>Print / Save PDF</button><button className="primary-btn compact" onClick={downloadReport}>Download report JSON ↧</button></div></div>
         {recoverableRecording && !recordingSaved && <div className="privacy-note"><b>Unfinished recording found on this device.</b><p>The interview report is complete, but the video upload did not finish. You can securely recover the saved segments now.</p><button className="outline-btn" onClick={() => void recoverSavedRecording()} disabled={uploadingRecording}>{uploadingRecording ? "Recovering recording…" : "Recover saved recording"}</button></div>}
         {recordingSaved && <div className="privacy-note">✓ Recording saved for employer review.</div>}
         {error && <div className="error-box">{error}</div>}
