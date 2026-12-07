@@ -169,6 +169,7 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                   {/* soft shadow under the lower lip */}
                   <ellipse cx="200" cy="266" rx="11" ry="3" fill="#a9695a" opacity="0.18" />
                   <path style={{ transform: `translateY(${mouth * 8}px)` }} d="M180 248Q200 269 220 248Q200 256 180 248Z" fill="#d9807a" />
+                  <path style={{ transform: `translateY(${mouth * 8}px)` }} d="M192 256Q200 259 208 256" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity="0.35" />
                   {mouth <= 0.04 && <path d="M177 247Q200 258 223 247" fill="none" stroke="#a84a4a" strokeWidth="1.4" strokeLinecap="round" opacity="0.55" />}
                 </g>
 
