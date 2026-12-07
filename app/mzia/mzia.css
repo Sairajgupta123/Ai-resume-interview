@@ -38,6 +38,8 @@
 .mzia-body{transform-origin:200px 460px;animation:mzia-breathe 5.2s ease-in-out infinite}
 .mzia-head{transform-origin:200px 300px;animation:mzia-sway 8s ease-in-out infinite;transition:transform .8s ease}
 .mzia-eye{animation:mzia-blink 5.6s infinite}
+.mzia-gem{animation:mzia-gem 4.2s ease-in-out infinite}
+.mzia-gem-b{animation-delay:1.4s}
 .mzia-eye:nth-child(2){animation-delay:.02s}
 .mzia-iris{transition:transform .6s ease;animation:mzia-gaze 9s ease-in-out infinite}
 .mzia-mouth{transition:transform .08s linear}
@@ -55,10 +57,11 @@
 @keyframes mzia-sway{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.6deg)}}
 @keyframes mzia-speak-sway{0%,100%{transform:rotate(-.8deg) translateY(0)}35%{transform:rotate(.7deg) translateY(-1px)}70%{transform:rotate(-.3deg) translateY(.5px)}}
 @keyframes mzia-listen{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(-1.4deg)}}
+@keyframes mzia-gem{0%,100%{filter:none}50%{filter:drop-shadow(0 0 3px rgba(255,226,140,.95))}}
 @keyframes mzia-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
 @keyframes mzia-gaze{0%,18%,100%{transform:translate(0,0)}22%,40%{transform:translate(-2.5px,.8px)}46%,64%{transform:translate(2px,-.6px)}70%,90%{transform:translate(.5px,.6px)}}
 @keyframes mzia-brow-talk{0%,100%{transform:translateY(0)}30%{transform:translateY(-2.2px)}60%{transform:translateY(-.6px)}80%{transform:translateY(-1.6px)}}
-@media (prefers-reduced-motion:reduce){.mzia-body,.mzia-head,.mzia-eye,.mzia-iris,.mzia-brows,.mzia-halo,.mzia-photo{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.mzia-body,.mzia-head,.mzia-eye,.mzia-iris,.mzia-brows,.mzia-halo,.mzia-photo,.mzia-gem{animation:none!important}}
 @keyframes mzia-halo{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 
 /* Right panel */
