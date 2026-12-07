@@ -112,3 +112,6 @@
 .dashboard-greeting .mzia-avatar{flex:none;height:84px;width:84px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:linear-gradient(160deg,#c9d1ff,#9aa6ff);align-items:flex-start;box-shadow:0 0 0 3px #fff,0 8px 20px #9aa6ff66}
 .dashboard-greeting .mzia-halo,.dashboard-greeting .mzia-ring{display:none}
 .dashboard-greeting .mzia-svg{height:150%;width:auto;margin-top:6px}
+
+.primary-link{background:linear-gradient(135deg,#2c4a78,#5b63d6 60%,#8a6be0);box-shadow:0 10px 24px #5b63d640;border-radius:99px;padding:13px 22px;transition:transform .15s,filter .15s}
+.primary-link:hover{transform:translateY(-2px);filter:brightness(1.08)}
