@@ -66,3 +66,11 @@ body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%
 .score-track{height:10px;background:#eceffa}
 .score-track span{background:linear-gradient(90deg,#4a7fb5,#7b7fe8 60%,#b08be8);box-shadow:0 0 12px #7b7fe880;transition:width 1s ease}
 .recommend-card strong{background:linear-gradient(120deg,#2c4a78,#6b6fe0);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.report-card h3{display:flex;align-items:center;gap:8px}
+.report-card h3::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#8dbbdc,#9aa6ff)}
+.bullet{padding:10px 12px;margin:8px 0;border-radius:12px;background:#f7f8fe;border:1px solid #eceffa;font-size:12px;line-height:1.6}
+.bullet.good{background:#effaf5;border-color:#d4f0e4}
+.skill-row{align-items:center;border-top-color:#eceffa}
+.skill-row span{justify-self:end;padding:4px 12px;border-radius:99px;background:#eef0ff;color:#3f4fb8;font-size:10px}
+.feedback-row{padding:14px 16px;margin:10px 0;border-radius:14px;background:#fafbff;border:1px solid #eceffa}
