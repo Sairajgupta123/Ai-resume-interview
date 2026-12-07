@@ -122,3 +122,9 @@
 .metric:hover,.analytics-kpi:hover{transform:translateY(-3px);box-shadow:0 20px 44px #2a3f7a1f}
 .metric strong,.analytics-kpi strong{background:linear-gradient(135deg,#1f3f58,#5b63d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .analytics-card,.dashboard-table-card{transition:box-shadow .2s}.analytics-card:hover{box-shadow:0 20px 46px #2a3f7a1a}
+
+.trend-track,.decision-track{height:9px;background:#eceffa}
+.trend-total{background:#c9d1f2}.trend-completed{background:linear-gradient(90deg,#4a7fb5,#7b7fe8)}
+.legend-total{background:#c9d1f2}.legend-completed{background:linear-gradient(90deg,#4a7fb5,#7b7fe8)}
+.decision-track i,.decision-track i.shortlist,.decision-track i.score-band-0{background:linear-gradient(90deg,#4a7fb5,#7b7fe8)}
+.decision-track i.review{background:linear-gradient(90deg,#d9b25c,#e8c97d)}.decision-track i.reject{background:linear-gradient(90deg,#d17a72,#e39b94)}
