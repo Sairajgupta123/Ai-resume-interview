@@ -128,3 +128,11 @@
 .legend-total{background:#c9d1f2}.legend-completed{background:linear-gradient(90deg,#4a7fb5,#7b7fe8)}
 .decision-track i,.decision-track i.shortlist,.decision-track i.score-band-0{background:linear-gradient(90deg,#4a7fb5,#7b7fe8)}
 .decision-track i.review{background:linear-gradient(90deg,#d9b25c,#e8c97d)}.decision-track i.reject{background:linear-gradient(90deg,#d17a72,#e39b94)}
+
+.dashboard-table-card table{border-collapse:separate;border-spacing:0}
+.dashboard-table-card thead th{background:#f5f6fd;color:#6a7488;letter-spacing:.08em}
+.dashboard-table-card tbody tr{transition:background .15s}.dashboard-table-card tbody tr:hover{background:#f6f7ff}
+.view-btn{padding:7px 14px;border-radius:99px;background:#eef0ff;color:#3f4fb8;transition:background .15s,transform .15s}
+.view-btn:hover:not(:disabled){background:#e0e4ff;transform:translateY(-1px)}
+.outline-btn{border-radius:99px;transition:background .15s,border-color .15s}.outline-btn:hover{background:#f3f4ff;border-color:#b9c0f5}
+.audit-decision,.status-chip{border-radius:99px}
