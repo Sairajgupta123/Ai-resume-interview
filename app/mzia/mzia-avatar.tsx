@@ -146,6 +146,7 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                         <circle cx={cx + 2.8} cy="190.6" r="0.9" fill="#fff" opacity="0.55" />
                       </g>
                       <path d={`M${cx - 17} 188Q${cx} 174 ${cx + 17} 188`} fill="none" stroke="#3a261d" strokeWidth="2.6" strokeLinecap="round" />
+                      <path d={`M${cx - 15} 184Q${cx} 168 ${cx + 15} 184Q${cx} 176 ${cx - 15} 184Z`} fill="#c98a86" opacity="0.22" />
                       <path d={`M${cx - 14} 178Q${cx} 168.5 ${cx + 14} 178`} fill="none" stroke="#b98468" strokeWidth="1.3" strokeLinecap="round" opacity="0.45" />
                       <path d={`M${cx - 15} 191Q${cx} 199 ${cx + 15} 191`} fill="none" stroke="#b98468" strokeWidth="1.2" opacity="0.5" />
                     </g>
