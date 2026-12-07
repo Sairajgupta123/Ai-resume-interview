@@ -74,3 +74,11 @@ body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%
 .skill-row{align-items:center;border-top-color:#eceffa}
 .skill-row span{justify-self:end;padding:4px 12px;border-radius:99px;background:#eef0ff;color:#3f4fb8;font-size:10px}
 .feedback-row{padding:14px 16px;margin:10px 0;border-radius:14px;background:#fafbff;border:1px solid #eceffa}
+
+.coach-card{border-radius:22px}
+.coach-item{border-radius:14px}
+.coach-item summary{cursor:pointer}
+.improved-answer{padding:12px 14px;border-radius:12px;background:#effaf5;border:1px solid #d4f0e4}
+.dimension-row .score-track{height:8px}
+.status-chip{border-radius:99px}
+.timeline-row{border-radius:12px;transition:background .15s}.timeline-row:hover{background:#f6f7ff}
