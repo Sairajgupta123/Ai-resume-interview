@@ -57,3 +57,12 @@ body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%
 .report-hello .mzia-avatar{flex:none;height:96px;width:96px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:linear-gradient(160deg,#c9d1ff,#9aa6ff);align-items:flex-start;box-shadow:0 0 0 3px #fff,0 10px 24px #9aa6ff66}
 .report-hello .mzia-halo,.report-hello .mzia-ring{display:none}
 .report-hello .mzia-svg{height:150%;width:auto;margin-top:6px}
+
+.score-card,.recommend-card,.report-card{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.score-card:hover,.recommend-card:hover{transform:translateY(-3px);box-shadow:0 22px 48px #2a3f7a1f}
+.score-card::before,.recommend-card::before,.report-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#8dbbdc,#9aa6ff,#b9a2ff)}
+.score-card strong{font-size:56px;letter-spacing:-2px;background:linear-gradient(135deg,#1f3f58,#5b63d6 70%,#8a6be0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score-card strong i{-webkit-text-fill-color:#86919b}
+.score-track{height:10px;background:#eceffa}
+.score-track span{background:linear-gradient(90deg,#4a7fb5,#7b7fe8 60%,#b08be8);box-shadow:0 0 12px #7b7fe880;transition:width 1s ease}
+.recommend-card strong{background:linear-gradient(120deg,#2c4a78,#6b6fe0);-webkit-background-clip:text;background-clip:text;color:transparent}
