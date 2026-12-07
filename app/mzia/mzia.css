@@ -190,3 +190,5 @@
 .mzia-primary,.mzia-ctl,.mzia-secondary,.mzia-exit{transition:transform .15s ease,filter .15s ease,background .2s ease}
 .mzia-ctl:hover:not(:disabled){transform:translateY(-1px)}
 .mzia-controls{background:linear-gradient(0deg,rgba(6,10,26,.5),transparent)}
+
+@media (prefers-reduced-motion:reduce){.mzia-ambient::before,.mzia-ambient::after,.mzia-ambient i,.mzia-ring{animation:none!important}}
