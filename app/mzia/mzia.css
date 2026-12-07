@@ -162,3 +162,7 @@
 @keyframes mzia-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(4vw,3vw) scale(1.12)}}
 @keyframes mzia-twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.7;transform:scale(1.4)}}
 .mzia-top,.mzia-main,.mzia-controls{position:relative;z-index:1}
+
+/* soft floor glow + spotlight behind Mzia */
+.mzia-stage::before{content:"";position:absolute;left:50%;bottom:-4%;width:78%;height:26%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(154,166,255,.34),transparent);filter:blur(16px)}
+.mzia-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 38%,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
