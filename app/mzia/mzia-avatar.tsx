@@ -78,6 +78,11 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                 <stop offset="0.55" stopColor="#5e3b28" />
                 <stop offset="1" stopColor="#33201a" />
               </radialGradient>
+              <linearGradient id={`${uid}-sheen`} x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+                <stop offset="0.5" stopColor="#ffe9d2" stopOpacity="0.32" />
+                <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
               <radialGradient id={`${uid}-light`} cx="0.35" cy="0.25" r="0.9">
                 <stop offset="0" stopColor="#ffffff" stopOpacity="0.28" />
                 <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
@@ -173,6 +178,7 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                 <path d="M232 70C258 84 274 110 278 146" fill="none" stroke="#8a6350" strokeWidth="2.4" opacity="0.32" strokeLinecap="round" />
                 <path d="M150 112C166 84 190 68 214 64" fill="none" stroke="#8a6350" strokeWidth="2.2" opacity="0.3" strokeLinecap="round" />
                 <path d="M170 92C150 104 134 128 130 158" fill="none" stroke="#6b4a38" strokeWidth="2" opacity="0.4" strokeLinecap="round" />
+                <path d="M150 104C176 72 232 66 262 104C236 86 184 86 150 104Z" fill={`url(#${uid}-sheen)`} />
                 {/* fine flyaway strands along the hairline */}
                 <path d="M196 58Q188 46 176 42M214 57Q224 44 238 44M268 96Q282 90 290 78" fill="none" stroke="#3a261d" strokeWidth="1.2" opacity="0.5" strokeLinecap="round" />
               </g>
