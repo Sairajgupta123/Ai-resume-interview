@@ -26,3 +26,7 @@ body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%
 
 .intro h1{background:linear-gradient(135deg,#111827 30%,#2c4a78);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro h1 em{background:linear-gradient(120deg,#3d6fa3,#7b7fe8 60%,#b08be8);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-2px}
+
+.feature-row{padding:12px 14px;margin:12px 0 12px -14px;border-radius:16px;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.feature-row:hover{background:#fff;border-color:var(--line);transform:translateX(4px);box-shadow:0 8px 22px #1f3f5812}
+.feature-icon{background:linear-gradient(135deg,#e3ebff,#d6f0f2);box-shadow:inset 0 1px 0 #fff}
