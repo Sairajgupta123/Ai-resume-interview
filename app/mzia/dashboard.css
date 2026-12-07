@@ -107,3 +107,8 @@
 .dashboard-header{position:sticky;top:0;z-index:20;background:rgba(247,248,252,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(213,216,228,.6)}
 .dashboard-title h1{background:linear-gradient(135deg,#111827 30%,#2c4a78);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dashboard-title h1 em{background:linear-gradient(120deg,#3d6fa3,#7b7fe8 60%,#b08be8);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-1.5px}
+
+.dashboard-greeting{display:flex;align-items:center;gap:16px}
+.dashboard-greeting .mzia-avatar{flex:none;height:84px;width:84px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:linear-gradient(160deg,#c9d1ff,#9aa6ff);align-items:flex-start;box-shadow:0 0 0 3px #fff,0 8px 20px #9aa6ff66}
+.dashboard-greeting .mzia-halo,.dashboard-greeting .mzia-ring{display:none}
+.dashboard-greeting .mzia-svg{height:150%;width:auto;margin-top:6px}

@@ -2,6 +2,7 @@
 import { CoachReport } from "../coach-report";
 import { useEffect, useRef, useState } from "react";
 import { buildCsv } from "@/lib/csv-export.mjs";
+import { MziaAvatar } from "./mzia-avatar";
 import RecordingPlayer from "./recording-player";
 import { isRestorableInterviewReport } from "@/lib/report-recovery-policy.mjs";
 import { isIceCandidateForDescription } from "@/lib/signalling-policy.mjs";
@@ -571,7 +572,7 @@ export default function MziaDashboard() {
 
   return <main className="dashboard-shell">
     <header className="dashboard-header"><a className="brand" href="/"><img className="brand-logo" src="/images/logo-mark.png" alt="Mzobs" /><small className="brand-tag">EMPLOYER WORKSPACE</small></a><div className="header-actions"><span className="secure"><i/> Signed in</span><button className="outline-btn" onClick={logout}>Sign out</button></div></header>
-    <section className="dashboard-title"><div><div className="eyebrow">HIRING INTELLIGENCE</div><h1>Interview <em>overview.</em></h1><p>Review candidate conversations, role alignment and evidence-backed AI reports.</p></div><a className="primary-link" href="/mzia/new">＋ Invite candidate</a></section>
+    <section className="dashboard-title"><div className="dashboard-greeting"><MziaAvatar state="idle" /><div><div className="eyebrow">HIRING INTELLIGENCE</div><h1>Interview <em>overview.</em></h1><p>Review candidate conversations, role alignment and evidence-backed AI reports.</p></div></div><a className="primary-link" href="/mzia/new">＋ Invite candidate</a></section>
     <div className="metric-row"><div className="metric"><small>TOTAL INTERVIEWS</small><strong>{analytics ? analytics.total : items.length}</strong></div><div className="metric"><small>COMPLETED</small><strong>{analytics ? analytics.completed : items.filter(x=>x.status==="completed").length}</strong></div><div className="metric"><small>AVERAGE SCORE</small><strong>{analytics ? (analytics.averageScore ?? "—") : (items.filter(x=>x.overallScore!==null).length ? Math.round(items.reduce((a,x)=>a+(x.overallScore||0),0)/items.filter(x=>x.overallScore!==null).length) : "—")}</strong></div></div>
     <section className="analytics-section">
       <div className="analytics-heading"><div><div className="eyebrow">WORKFORCE INSIGHTS</div><h2>Hiring analytics.</h2><p>Operational trends from interview activity and employer decisions.</p></div><span className="analytics-updated">Live from interview records</span></div>
