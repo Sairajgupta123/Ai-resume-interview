@@ -23,3 +23,6 @@ body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%
 .secure{display:inline-flex;align-items:center;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px #1f3f580d}
 .avatar{background:linear-gradient(135deg,#8dbbdc,#9aa6ff);color:#0b1224;box-shadow:0 6px 16px #9aa6ff59;transition:transform .15s}.avatar:hover{transform:scale(1.07)}
 .eyebrow{display:inline-flex;align-items:center;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px #1f3f580d}
+
+.intro h1{background:linear-gradient(135deg,#111827 30%,#2c4a78);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro h1 em{background:linear-gradient(120deg,#3d6fa3,#7b7fe8 60%,#b08be8);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-2px}
