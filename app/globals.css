@@ -82,3 +82,8 @@ body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%
 .dimension-row .score-track{height:8px}
 .status-chip{border-radius:99px}
 .timeline-row{border-radius:12px;transition:background .15s}.timeline-row:hover{background:#f6f7ff}
+
+.report-actions .outline-btn,.report-actions .primary-btn{border-radius:99px}
+.report-actions .primary-btn{background:linear-gradient(135deg,#2c4a78,#5b63d6 60%,#8a6be0);border:0;box-shadow:0 10px 24px #5b63d640}
+@media print{.report-top{background:#fff;box-shadow:none}.report-hello .mzia-avatar{display:none}.report-top h1,.report-top h1 em,.score-card strong,.recommend-card strong{color:#111;-webkit-text-fill-color:#111;background:none}}
+@media (prefers-reduced-motion:reduce){.score-card,.recommend-card,.score-track span{transition:none}}
