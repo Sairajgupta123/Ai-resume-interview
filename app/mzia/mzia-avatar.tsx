@@ -73,6 +73,11 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                 <stop offset="0" stopColor="#e9877b" stopOpacity="0.38" />
                 <stop offset="1" stopColor="#e9877b" stopOpacity="0" />
               </radialGradient>
+              <radialGradient id={`${uid}-iris`} cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stopColor="#8a5a3a" />
+                <stop offset="0.55" stopColor="#5e3b28" />
+                <stop offset="1" stopColor="#33201a" />
+              </radialGradient>
               <radialGradient id={`${uid}-light`} cx="0.35" cy="0.25" r="0.9">
                 <stop offset="0" stopColor="#ffffff" stopOpacity="0.28" />
                 <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
@@ -129,7 +134,7 @@ export function MziaAvatar({ state, level = 0 }: Props) {
                     <g className="mzia-eye" key={cx} style={{ transformOrigin: `${cx}px 188px` }}>
                       <ellipse cx={cx} cy="188" rx="16" ry="9.5" fill="#fbfbfd" />
                       <g className="mzia-iris">
-                        <circle cx={cx} cy="188" r="7.6" fill="#4b3226" />
+                        <circle cx={cx} cy="188" r="7.6" fill={`url(#${uid}-iris)`} />
                         <circle cx={cx} cy="188" r="3.4" fill="#120b08" />
                         <circle cx={cx} cy="188" r="7.6" fill="none" stroke="#2a1911" strokeWidth="0.9" opacity="0.7" />
                         <circle cx={cx - 2.6} cy="185.4" r="1.9" fill="#fff" opacity="0.9" />
