@@ -115,3 +115,10 @@
 
 .primary-link{background:linear-gradient(135deg,#2c4a78,#5b63d6 60%,#8a6be0);box-shadow:0 10px 24px #5b63d640;border-radius:99px;padding:13px 22px;transition:transform .15s,filter .15s}
 .primary-link:hover{transform:translateY(-2px);filter:brightness(1.08)}
+
+.metric,.analytics-kpi,.analytics-card,.privacy-retention-card,.dashboard-table-card,.new-interview-card{border-color:#e3e6f2;border-radius:20px;box-shadow:0 14px 38px #2a3f7a12,0 1px 3px #2a3f7a0a}
+.metric,.analytics-kpi{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.metric::before,.analytics-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#8dbbdc,#9aa6ff,#b9a2ff)}
+.metric:hover,.analytics-kpi:hover{transform:translateY(-3px);box-shadow:0 20px 44px #2a3f7a1f}
+.metric strong,.analytics-kpi strong{background:linear-gradient(135deg,#1f3f58,#5b63d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.analytics-card,.dashboard-table-card{transition:box-shadow .2s}.analytics-card:hover{box-shadow:0 20px 46px #2a3f7a1a}
