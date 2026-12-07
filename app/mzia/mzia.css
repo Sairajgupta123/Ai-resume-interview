@@ -183,3 +183,10 @@
 .mzia-top{background:linear-gradient(180deg,rgba(255,255,255,.05),transparent)}
 .mzia-self{border-radius:18px;border-color:rgba(255,255,255,.28)}
 .mzia-svg{filter:drop-shadow(0 24px 40px rgba(0,0,0,.4)) saturate(1.05) contrast(1.02)}
+
+.mzia-progress-bar span{box-shadow:0 0 12px rgba(154,166,255,.7)}
+.mzia-primary,.mzia-mic{background:linear-gradient(135deg,#8dd0e8,#9aa6ff 55%,#b9a2ff);box-shadow:0 8px 22px rgba(154,166,255,.38)}
+.mzia-primary:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.mzia-primary,.mzia-ctl,.mzia-secondary,.mzia-exit{transition:transform .15s ease,filter .15s ease,background .2s ease}
+.mzia-ctl:hover:not(:disabled){transform:translateY(-1px)}
+.mzia-controls{background:linear-gradient(0deg,rgba(6,10,26,.5),transparent)}
