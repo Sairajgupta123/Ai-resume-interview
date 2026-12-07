@@ -145,3 +145,20 @@
   .mzia-body,.mzia-head,.mzia-eye,.mzia-photo,.mzia-halo,.mzia-dot,.mzia-mic{animation:none!important}
   .mzia-progress-bar span,.mzia-chunk,.mzia-iris,.mzia-brows{transition:none}
 }
+
+/* ---- Beauty pass: studio ambience, speaking ripples, refined glass ---- */
+.mzia-ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.mzia-ambient::before,.mzia-ambient::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.mzia-ambient::before{width:46vw;height:46vw;left:-8vw;top:-14vw;background:radial-gradient(closest-side,rgba(154,166,255,.38),transparent);animation:mzia-drift 22s ease-in-out infinite alternate}
+.mzia-ambient::after{width:38vw;height:38vw;right:-8vw;bottom:-12vw;background:radial-gradient(closest-side,rgba(141,224,200,.22),transparent);animation:mzia-drift 28s ease-in-out infinite alternate-reverse}
+.mzia-ambient i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.0;animation:mzia-twinkle 7s ease-in-out infinite}
+.mzia-ambient i:nth-child(1){left:12%;top:22%;animation-delay:0s}
+.mzia-ambient i:nth-child(2){left:26%;top:68%;animation-delay:1.4s}
+.mzia-ambient i:nth-child(3){left:44%;top:12%;animation-delay:2.6s}
+.mzia-ambient i:nth-child(4){left:58%;top:74%;animation-delay:3.8s}
+.mzia-ambient i:nth-child(5){left:72%;top:30%;animation-delay:.8s}
+.mzia-ambient i:nth-child(6){left:88%;top:58%;animation-delay:4.6s}
+.mzia-ambient i:nth-child(7){left:36%;top:44%;animation-delay:5.4s}
+@keyframes mzia-drift{from{transform:translate(0,0) scale(1)}to{transform:translate(4vw,3vw) scale(1.12)}}
+@keyframes mzia-twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.7;transform:scale(1.4)}}
+.mzia-top,.mzia-main,.mzia-controls{position:relative;z-index:1}

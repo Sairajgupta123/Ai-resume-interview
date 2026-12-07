@@ -118,6 +118,7 @@ export function InterviewRoom(props: RoomProps) {
 
   return (
     <div className="mzia-room" role="region" aria-label="Interview with Mzia" onKeyDown={onKeyDown}>
+      <div className="mzia-ambient" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></div>
       <header className="mzia-top">
         <img className="mzia-logo" src="/images/logo-mark.png" alt="Mzobs" />
         <div className="mzia-top-title"><b>Interview with Mzia</b><small>{role} · {styleLabel}</small></div>
