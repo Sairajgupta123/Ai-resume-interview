@@ -19,3 +19,7 @@
 /* ---- Landing beauty pass ---- */
 body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%),radial-gradient(800px 500px at 100% 12%,#dff1f4 0%,transparent 55%),var(--paper);background-attachment:fixed}
 .topbar{position:sticky;top:0;z-index:20;background:rgba(247,248,252,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(213,216,228,.6)}
+
+.secure{display:inline-flex;align-items:center;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px #1f3f580d}
+.avatar{background:linear-gradient(135deg,#8dbbdc,#9aa6ff);color:#0b1224;box-shadow:0 6px 16px #9aa6ff59;transition:transform .15s}.avatar:hover{transform:scale(1.07)}
+.eyebrow{display:inline-flex;align-items:center;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px #1f3f580d}
