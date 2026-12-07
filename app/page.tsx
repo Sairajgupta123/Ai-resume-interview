@@ -8,6 +8,7 @@ import { buildStyleGuidance } from "@/lib/interview-style-policy.mjs";
 import { CoachReport } from "./coach-report";
 import { ProgressPanel } from "./progress-panel";
 import { InterviewRoom } from "./mzia/interview-room";
+import { MziaAvatar } from "./mzia/mzia-avatar";
 import { PreInterviewCheck } from "./mzia/pre-interview-check";
 import { INTERVIEW_STYLES, type InterviewStyleKey } from "@/lib/interview-style-policy.mjs";
 import { extractTargetSkills } from "@/lib/skill-coverage-policy.mjs";
@@ -1065,6 +1066,7 @@ export default function Home() {
       {phase === "setup" && <section className="setup-layout">
         <div className="intro">
           <div className="eyebrow"><span /> INTELLIGENT HIRING, HUMAN-CENTRED</div>
+          <div className="landing-mzia"><MziaAvatar state="idle" /><div><b>Hi, I’m Mzia</b><small>Your AI interviewer. Calm, fair and prepared for every candidate.</small><span className="landing-mzia-live"><i />READY TO INTERVIEW</span></div></div>
           <h1>Meet your next<br /><em>great hire.</em></h1>
           <p>Run structured, role-specific interviews with an AI interviewer that understands the candidate’s experience and the role you’re hiring for.</p>
           <div className="feature-row"><div className="feature-icon">✳</div><div><b>Context-aware questions</b><small>Built from the resume and job description</small></div></div>

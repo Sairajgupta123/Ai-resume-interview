@@ -37,3 +37,14 @@ body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%
 .form-grid input,.form-grid textarea{border-radius:12px;transition:border-color .2s,box-shadow .2s,background .2s}
 .form-grid input:focus,.form-grid textarea:focus{border-color:#9aa6ff!important;box-shadow:0 0 0 4px #9aa6ff26!important;background:#fff}
 .step-pill{background:linear-gradient(135deg,#e3ebff,#e0f2f4)}
+
+.landing-mzia{position:relative;display:flex;align-items:center;gap:16px;margin:0 0 30px;padding:14px 18px 14px 14px;border-radius:22px;background:linear-gradient(145deg,#fff,#f1f3ff);border:1px solid #e3e6f2;box-shadow:0 18px 44px #2a3f7a1a;max-width:400px}
+.landing-mzia .mzia-avatar{flex:none;height:92px;width:92px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:linear-gradient(160deg,#c9d1ff,#9aa6ff);align-items:flex-start;box-shadow:0 0 0 3px #fff,0 8px 20px #9aa6ff66}
+.landing-mzia .mzia-halo,.landing-mzia .mzia-ring{display:none}
+.landing-mzia .mzia-svg{height:150%;width:auto;margin-top:6px}
+.landing-mzia b{display:block;font-size:14px}
+.landing-mzia small{display:block;margin-top:4px;font-size:12px;line-height:1.5;color:var(--muted)}
+.landing-mzia-live{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:10px;font-weight:700;letter-spacing:.08em;color:#2f8f6a}
+.landing-mzia-live i{width:7px;height:7px;border-radius:50%;background:#34c38f;animation:mzia-pulse 1.6s infinite}
+.intro-foot{border-top-color:#dde1f0}
+@media (prefers-reduced-motion:reduce){.landing-mzia-live i{animation:none}.feature-row{transition:none}}
