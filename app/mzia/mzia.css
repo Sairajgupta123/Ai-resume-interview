@@ -173,3 +173,13 @@
 .mzia-speaking .mzia-ring:nth-of-type(2){animation-delay:1.6s}
 .mzia-listening .mzia-ring{border-color:rgba(123,224,180,.5);animation:mzia-ripple 4.4s ease-out infinite}
 @keyframes mzia-ripple{0%{opacity:.55;transform:translate(-50%,-50%) scale(.72)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}
+
+/* refined glass surfaces */
+.mzia-subtitle,.mzia-answer,.mzia-status,.mzia-ctl,.mzia-exit{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border-color:rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(4,8,24,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+.mzia-subtitle{border-radius:24px;padding:24px 28px;position:relative}
+.mzia-subtitle::before{content:"“";position:absolute;left:14px;top:-6px;font:700 56px/1 Georgia,serif;color:rgba(157,180,255,.35)}
+.mzia-chunk[data-active="true"]{text-shadow:0 0 18px rgba(157,180,255,.45)}
+.mzia-meta span{background:rgba(255,255,255,.05)}
+.mzia-top{background:linear-gradient(180deg,rgba(255,255,255,.05),transparent)}
+.mzia-self{border-radius:18px;border-color:rgba(255,255,255,.28)}
+.mzia-svg{filter:drop-shadow(0 24px 40px rgba(0,0,0,.4)) saturate(1.05) contrast(1.02)}
