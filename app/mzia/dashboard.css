@@ -142,3 +142,5 @@
 .login-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#8dbbdc,#9aa6ff,#b9a2ff)}
 .login-card input{border-radius:12px;transition:border-color .2s,box-shadow .2s}
 .login-card input:focus{outline:none;border-color:#9aa6ff;box-shadow:0 0 0 4px #9aa6ff26}
+
+@media (prefers-reduced-motion:reduce){.metric,.analytics-kpi,.primary-link,.view-btn{transition:none}}
