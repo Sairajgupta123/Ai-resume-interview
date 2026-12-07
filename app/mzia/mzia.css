@@ -166,3 +166,10 @@
 /* soft floor glow + spotlight behind Mzia */
 .mzia-stage::before{content:"";position:absolute;left:50%;bottom:-4%;width:78%;height:26%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(154,166,255,.34),transparent);filter:blur(16px)}
 .mzia-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 38%,rgba(255,255,255,.08),transparent 70%);pointer-events:none}
+
+.mzia-avatar{z-index:1}
+.mzia-ring{position:absolute;left:50%;top:44%;width:64%;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(157,180,255,.5);transform:translate(-50%,-50%) scale(.7);opacity:0;pointer-events:none}
+.mzia-speaking .mzia-ring{animation:mzia-ripple 3.2s ease-out infinite}
+.mzia-speaking .mzia-ring:nth-of-type(2){animation-delay:1.6s}
+.mzia-listening .mzia-ring{border-color:rgba(123,224,180,.5);animation:mzia-ripple 4.4s ease-out infinite}
+@keyframes mzia-ripple{0%{opacity:.55;transform:translate(-50%,-50%) scale(.72)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}}

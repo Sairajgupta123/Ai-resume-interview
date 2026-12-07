@@ -44,6 +44,8 @@ export function MziaAvatar({ state, level = 0 }: Props) {
   return (
     <div className={`mzia-avatar mzia-${state}`} role="img" aria-label={`Mzia, your AI interviewer, is ${state === "idle" ? "ready" : state}`}>
       <div className="mzia-halo" aria-hidden="true" />
+      <div className="mzia-ring" aria-hidden="true" />
+      <div className="mzia-ring" aria-hidden="true" />
       <div className="mzia-figure">
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
