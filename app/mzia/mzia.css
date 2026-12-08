@@ -206,3 +206,5 @@
 .mzia-mouth{transform-box:fill-box}
 .mzia-idle .mzia-mouth,.mzia-listening .mzia-mouth{animation:mzia-smile 9s ease-in-out infinite}
 @keyframes mzia-smile{0%,100%{transform:scale(1,1)}40%,60%{transform:scale(1.06,1.12) translateY(-.6px)}}
+.mzia-thinking .mzia-head{animation:mzia-think-tilt 4s ease-in-out infinite}
+@keyframes mzia-think-tilt{0%,100%{transform:rotate(2deg)}50%{transform:rotate(3.2deg) translateY(-1px)}}
