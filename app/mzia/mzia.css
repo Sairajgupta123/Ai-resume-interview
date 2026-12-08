@@ -197,3 +197,6 @@
 .mzia-eye{animation:mzia-blink-human 7.3s infinite}
 .mzia-eye:nth-child(2){animation-delay:.015s}
 @keyframes mzia-blink-human{0%,90%,100%{transform:scaleY(1)}91.5%{transform:scaleY(.06)}93%{transform:scaleY(1)}94.5%{transform:scaleY(.06)}96%{transform:scaleY(1)}}
+.mzia-iris{animation:mzia-gaze-human 11s ease-in-out infinite}
+@keyframes mzia-gaze-human{0%,12%{transform:translate(0,0)}14%,26%{transform:translate(-3px,.8px)}28%,38%{transform:translate(2.4px,-1px)}40%,58%{transform:translate(0,0)}60%,68%{transform:translate(1.6px,1.4px)}70%,100%{transform:translate(-.6px,.3px)}}
+.mzia-listening .mzia-iris,.mzia-thinking .mzia-iris{animation:none}
