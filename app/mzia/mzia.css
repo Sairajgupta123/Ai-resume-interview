@@ -203,3 +203,6 @@
 /* she nods along and softens while you speak */
 .mzia-listening .mzia-head{animation:mzia-nod 5.5s ease-in-out infinite}
 @keyframes mzia-nod{0%,100%{transform:rotate(-1.8deg) translateY(0)}12%{transform:rotate(-1.8deg) translateY(2.6px)}20%{transform:rotate(-1.4deg) translateY(0)}52%{transform:rotate(-2.2deg) translateY(0)}60%{transform:rotate(-2deg) translateY(2px)}68%{transform:rotate(-1.6deg) translateY(0)}}
+.mzia-mouth{transform-box:fill-box}
+.mzia-idle .mzia-mouth,.mzia-listening .mzia-mouth{animation:mzia-smile 9s ease-in-out infinite}
+@keyframes mzia-smile{0%,100%{transform:scale(1,1)}40%,60%{transform:scale(1.06,1.12) translateY(-.6px)}}
