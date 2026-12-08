@@ -188,7 +188,7 @@ export class GrokRealtimeClient {
               audio: {
                 input: {
                   format: { type: "audio/pcm", rate: SAMPLE_RATE },
-                  transcription: { model: "grok-transcribe", language_hint: "en" }
+                  transcription: { model: "grok-transcribe" }
                 },
                 output: { format: { type: "audio/pcm", rate: SAMPLE_RATE } }
               }
