@@ -210,3 +210,4 @@
 @keyframes mzia-think-tilt{0%,100%{transform:rotate(2deg)}50%{transform:rotate(3.2deg) translateY(-1px)}}
 .mzia-body{animation:mzia-breathe-human 4.6s ease-in-out infinite}
 @keyframes mzia-breathe-human{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-3px) scale(1.008)}}
+@media (prefers-reduced-motion:reduce){.mzia-head,.mzia-mouth,.mzia-eye,.mzia-iris,.mzia-body{animation:none!important}}
