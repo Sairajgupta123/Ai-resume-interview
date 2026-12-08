@@ -192,3 +192,8 @@
 .mzia-controls{background:linear-gradient(0deg,rgba(6,10,26,.5),transparent)}
 
 @media (prefers-reduced-motion:reduce){.mzia-ambient::before,.mzia-ambient::after,.mzia-ambient i,.mzia-ring{animation:none!important}}
+
+/* ---- Human pass: nods, micro-expressions, irregular blinks and eye darts ---- */
+.mzia-eye{animation:mzia-blink-human 7.3s infinite}
+.mzia-eye:nth-child(2){animation-delay:.015s}
+@keyframes mzia-blink-human{0%,90%,100%{transform:scaleY(1)}91.5%{transform:scaleY(.06)}93%{transform:scaleY(1)}94.5%{transform:scaleY(.06)}96%{transform:scaleY(1)}}
