@@ -200,3 +200,6 @@
 .mzia-iris{animation:mzia-gaze-human 11s ease-in-out infinite}
 @keyframes mzia-gaze-human{0%,12%{transform:translate(0,0)}14%,26%{transform:translate(-3px,.8px)}28%,38%{transform:translate(2.4px,-1px)}40%,58%{transform:translate(0,0)}60%,68%{transform:translate(1.6px,1.4px)}70%,100%{transform:translate(-.6px,.3px)}}
 .mzia-listening .mzia-iris,.mzia-thinking .mzia-iris{animation:none}
+/* she nods along and softens while you speak */
+.mzia-listening .mzia-head{animation:mzia-nod 5.5s ease-in-out infinite}
+@keyframes mzia-nod{0%,100%{transform:rotate(-1.8deg) translateY(0)}12%{transform:rotate(-1.8deg) translateY(2.6px)}20%{transform:rotate(-1.4deg) translateY(0)}52%{transform:rotate(-2.2deg) translateY(0)}60%{transform:rotate(-2deg) translateY(2px)}68%{transform:rotate(-1.6deg) translateY(0)}}
