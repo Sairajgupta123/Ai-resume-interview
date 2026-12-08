@@ -106,7 +106,9 @@ export async function transcribeAudio(file: Blob, mimeType: string): Promise<{ o
     form.append("file", file, `answer.${audioExtension(mimeType)}`);
     form.append("model", sttModel());
     form.append("response_format", "verbose_json");
-    form.append("language", "en");
+    // No forced language: candidates may answer in English or Hinglish. The prompt biases
+    // Whisper toward Roman-script output instead of Devanagari.
+    form.append("prompt", "Interview answer in English or Hinglish (Hindi in Roman script). Example: Maine ye project React aur Node mein banaya tha, usme sabse mushkil part database design tha.");
     form.append("temperature", "0");
     const response = await fetch(`${audioBase()}/audio/transcriptions`, {
       method: "POST",
