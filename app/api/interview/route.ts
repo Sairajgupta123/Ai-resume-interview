@@ -16,6 +16,7 @@ import { buildDifficultyGuidance } from "@/lib/difficulty-policy.mjs";
 import { buildHintInstruction, calculateHintPenalty, canRequestHint, MAX_HINT_LEVEL, MAX_HINTS_PER_INTERVIEW, summarizeHintUsage } from "@/lib/hint-policy.mjs";
 import { buildAnswerTimeline } from "@/lib/answer-timeline-policy.mjs";
 import { ANSWER_STRUCTURES, buildScoring, DIMENSION_NAMES, PRIORITIES, RED_FLAG_TYPES, RESUME_DEFENSE_STATUSES, sanitizeCoachSections, STRUCTURE_ISSUES } from "@/lib/coach-report-policy.mjs";
+import { MZIA_PERSONA } from "@/lib/mzia-persona.mjs";
 import { createAiCallLimiter } from "@/lib/ai-call-limit-policy.mjs";
 import { buildTopicRows, normalizeCandidateEmail } from "@/lib/candidate-memory-policy.mjs";
 import { buildInterviewMemoryGuidance } from "@/lib/candidate-memory-service";
