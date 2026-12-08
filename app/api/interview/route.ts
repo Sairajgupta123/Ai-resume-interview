@@ -162,7 +162,7 @@ async function askGrok(messages: { role: "system" | "user" | "assistant"; conten
     body: JSON.stringify({
       model: process.env.XAI_MODEL || "grok-3-mini",
       messages,
-      temperature: 0.45,
+      temperature: 0.7,
       max_tokens: maxTokens
     }),
     cache: "no-store",
