@@ -92,6 +92,7 @@ export default function Home() {
   const voiceConnectInProgressRef = useRef(false);
   const transcriptWriteRef = useRef<Promise<void>>(Promise.resolve());
   const transcriptPersistenceFailedRef = useRef(false);
+  const studentInterviewRef = useRef(false);
   const pendingTranscriptRef = useRef<Array<{ role: "user" | "assistant"; content: string; clientMessageId: string }>>([]);
   const transcriptEndRef = useRef<HTMLDivElement>(null);
 
@@ -133,9 +134,12 @@ export default function Home() {
         // The response has now set the HttpOnly cookie for subsequent requests.
         setSessionId(interview.id);
         if (interview.status === "completed" && interview.completedReport && typeof interview.completedReport === "object") {
+          // A student's finished interview is shown on the student report page instead.
+          if (interview.isStudent === true) { window.location.replace(`/student/report/${encodeURIComponent(interview.id)}`); return; }
           setReport(interview.completedReport as Report);
           setPhase("report");
         }
+        studentInterviewRef.current = interview.isStudent === true;
         if (interview.recordingSaved) {
           recordingSavedRef.current = true;
           setRecordingSaved(true);
@@ -606,6 +610,7 @@ export default function Home() {
       // Do not call the general session update endpoint after completion.
       if (!recordingSavedOk && cameraOn) setError("Interview report is ready, but the video recording could not be uploaded. Please check server storage.");
       setReport(data); setPhase("report");
+      if (studentInterviewRef.current && sessionId) window.location.assign(`/student/report/${encodeURIComponent(sessionId)}`);
       window.speechSynthesis?.cancel();
       recognitionRef.current?.stop();
       streamRef.current?.getTracks().forEach((track) => track.stop());
