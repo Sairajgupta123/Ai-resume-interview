@@ -7,6 +7,16 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// A student who signs in with email + password to run their own practice interviews.
+model Student {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  createdAt    DateTime @default(now())
+  interviews   Interview[]
+}
+
 model Interview {
   id              String   @id @default(cuid())
   candidateName   String
@@ -48,6 +58,10 @@ model Interview {
   hints           InterviewHint[]
   topicResults    InterviewTopicResult[]
   planCompletions PlanItemCompletion[]
+  // Set only for interviews a student started on their own from the student area.
+  studentId       String?
+  student         Student? @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  @@index([studentId, createdAt])
   @@index([createdAt])
   @@index([createdAt, id])
   @@index([status, createdAt])
