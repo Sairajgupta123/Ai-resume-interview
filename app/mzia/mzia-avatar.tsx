@@ -41,8 +41,11 @@ export function MziaAvatar({ state, level = 0 }: Props) {
   const photo = useAvatarPhoto();
   const mouth = state === "speaking" ? Math.max(0, Math.min(1, level)) : 0;
 
+  const stateLabel = { idle: "Ready", speaking: "Speaking", listening: "Listening", thinking: "Thinking" }[state];
+
   return (
-    <div className={`mzia-avatar mzia-${state}`} role="img" aria-label={`Mzia, your AI interviewer, is ${state === "idle" ? "ready" : state}`}>
+    <div className={`mzia-avatar mzia-${state}`} style={{ "--lvl": mouth } as React.CSSProperties} role="img" aria-label={`Mzia, your AI interviewer, is ${state === "idle" ? "ready" : state}`}>
+      <div className="mzia-arch" aria-hidden="true"><i /><i /><i /><i /></div>
       <div className="mzia-halo" aria-hidden="true" />
       <div className="mzia-ring" aria-hidden="true" />
       <div className="mzia-ring" aria-hidden="true" />
@@ -190,6 +193,13 @@ export function MziaAvatar({ state, level = 0 }: Props) {
             </g>
           </svg>
         )}
+      </div>
+      <div className="mzia-nameplate" aria-hidden="true">
+        <span className="mzia-nameplate-orb" />
+        <span className="mzia-nameplate-text"><b>Mzia</b><small>AI Interviewer</small></span>
+        <span className="mzia-nameplate-state">
+          <span className="mzia-bars"><i /><i /><i /><i /><i /></span>{stateLabel}
+        </span>
       </div>
     </div>
   );

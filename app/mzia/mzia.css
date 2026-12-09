@@ -211,3 +211,46 @@
 .mzia-body{animation:mzia-breathe-human 4.6s ease-in-out infinite}
 @keyframes mzia-breathe-human{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-3px) scale(1.008)}}
 @media (prefers-reduced-motion:reduce){.mzia-head,.mzia-mouth,.mzia-eye,.mzia-iris,.mzia-body{animation:none!important}}
+
+/* ---- Showcase pass: studio arch backdrop, voice-reactive light, glass name plate ---- */
+.mzia-arch{position:absolute;left:50%;bottom:0;width:86%;height:94%;transform:translateX(-50%);border-radius:999px 999px 28px 28px;overflow:hidden;pointer-events:none;
+  background:linear-gradient(180deg,rgba(154,166,255,.20),rgba(40,58,120,.10) 55%,rgba(10,15,31,0) 100%);
+  border:1px solid rgba(190,204,255,.22);box-shadow:inset 0 0 60px rgba(154,166,255,.16),0 0 60px rgba(120,140,255,.14)}
+.mzia-arch::before{content:"";position:absolute;left:-20%;top:-10%;width:60%;height:120%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:rotate(14deg);animation:mzia-sweep 14s ease-in-out infinite}
+.mzia-arch i{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,200,.55),rgba(255,236,200,0));filter:blur(2px);animation:mzia-bokeh 9s ease-in-out infinite}
+.mzia-arch i:nth-child(1){width:46px;height:46px;left:12%;top:18%}
+.mzia-arch i:nth-child(2){width:28px;height:28px;right:14%;top:30%;animation-delay:2.2s}
+.mzia-arch i:nth-child(3){width:60px;height:60px;right:8%;top:8%;animation-delay:4s;opacity:.7}
+.mzia-arch i:nth-child(4){width:22px;height:22px;left:20%;top:48%;animation-delay:6s}
+@keyframes mzia-sweep{0%,100%{transform:translateX(-30%) rotate(14deg);opacity:.5}50%{transform:translateX(140%) rotate(14deg);opacity:1}}
+@keyframes mzia-bokeh{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:.8;transform:scale(1.15)}}
+
+/* the halo and rings breathe with her actual voice */
+.mzia-speaking .mzia-halo{animation:none;opacity:calc(.7 + var(--lvl,0)*.3);transform:scale(calc(1 + var(--lvl,0)*.10))}
+.mzia-speaking .mzia-ring{border-color:rgba(190,204,255,calc(.35 + var(--lvl,0)*.5))}
+.mzia-speaking .mzia-arch{border-color:rgba(190,204,255,calc(.22 + var(--lvl,0)*.45));box-shadow:inset 0 0 60px rgba(154,166,255,.2),0 0 calc(40px + var(--lvl,0)*70px) rgba(120,140,255,calc(.14 + var(--lvl,0)*.3))}
+.mzia-listening .mzia-arch{border-color:rgba(123,224,180,.4);box-shadow:inset 0 0 60px rgba(123,224,180,.12),0 0 60px rgba(123,224,180,.18)}
+.mzia-thinking .mzia-arch{border-color:rgba(255,212,121,.38);box-shadow:inset 0 0 60px rgba(255,212,121,.10),0 0 60px rgba(255,212,121,.14)}
+.mzia-arch,.mzia-halo{transition:border-color .5s ease,box-shadow .5s ease,opacity .5s ease,transform .12s linear}
+
+/* glass name plate */
+.mzia-nameplate{color:#eef2ff;--mz-muted:#a9b6d8;--mz-text:#eef2ff;--mz-live:#7be0b4;--mz-accent:#8dbbdc;--mz-rec:#ff6b6b;position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:99px;white-space:nowrap;
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(4,8,24,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+.mzia-nameplate-orb{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,#8dd0e8,#9aa6ff,#b9a2ff,#8dd0e8);box-shadow:0 0 16px rgba(154,166,255,.7);animation:mzia-orb 6s linear infinite}
+.mzia-nameplate-text{display:flex;flex-direction:column;line-height:1.15}
+.mzia-nameplate-text b{font-size:14px;font-weight:700;letter-spacing:.01em}
+.mzia-nameplate-text small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mz-muted)}
+.mzia-nameplate-state{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:5px 11px;border-radius:99px;background:rgba(10,15,31,.45);color:var(--mz-text)}
+.mzia-bars{display:inline-flex;align-items:center;gap:2px;height:14px}
+.mzia-bars i{width:2.5px;height:4px;border-radius:2px;background:var(--mz-live);transition:background .3s}
+.mzia-speaking .mzia-bars i{background:var(--mz-accent);animation:mzia-bar .9s ease-in-out infinite}
+.mzia-listening .mzia-bars i{background:var(--mz-rec);animation:mzia-bar 1.3s ease-in-out infinite}
+.mzia-thinking .mzia-bars i{background:#ffd479;animation:mzia-bar 1.8s ease-in-out infinite}
+.mzia-bars i:nth-child(2){animation-delay:.12s}.mzia-bars i:nth-child(3){animation-delay:.24s}.mzia-bars i:nth-child(4){animation-delay:.36s}.mzia-bars i:nth-child(5){animation-delay:.48s}
+@keyframes mzia-bar{0%,100%{height:4px}50%{height:14px}}
+@keyframes mzia-orb{to{transform:rotate(360deg)}}
+
+/* keep the small pre-interview badge and phones clean */
+.mzia-check .mzia-arch,.mzia-check .mzia-nameplate{display:none}
+@media (max-width:900px){.mzia-nameplate{padding:7px 12px 7px 9px;gap:9px}.mzia-nameplate-text small,.mzia-nameplate-orb{display:none}.mzia-arch i:nth-child(n+3){display:none}}
+@media (prefers-reduced-motion:reduce){.mzia-arch::before,.mzia-arch i,.mzia-nameplate-orb,.mzia-bars i{animation:none!important}.mzia-halo,.mzia-arch{transition:none}}
