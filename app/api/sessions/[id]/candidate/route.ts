@@ -26,6 +26,7 @@ async function candidateResponse(id: string, token: string | null, exchange = fa
       mode: true,
       interviewStyle: true,
       isPractice: true,
+      studentId: true,
       practiceFocus: true,
       memoryConsentAt: true,
       resumeText: true,
@@ -69,10 +70,12 @@ async function candidateResponse(id: string, token: string | null, exchange = fa
     return NextResponse.json({ error: "This interview invitation is invalid or expired. Contact the employer for a new link." }, { status: 401, headers: { "Cache-Control": "private, no-store" } });
   }
 
-  const { recordingPath, messages, reportJson: _reportJson, ...candidateInterview } = interview;
+  const { recordingPath, messages, reportJson: _reportJson, studentId, ...candidateInterview } = interview;
   const response = NextResponse.json({
     interview: {
       ...candidateInterview,
+      // Interviews a student started from the student area open their own report page afterwards.
+      isStudent: Boolean(studentId),
       ...(completedReport ? { completedReport } : {}),
       // The database query is newest-first to bound recovery work; the UI
       // receives the retained turns in their original conversation order.
