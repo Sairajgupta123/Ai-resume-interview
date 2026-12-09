@@ -254,3 +254,9 @@
 .mzia-check .mzia-arch,.mzia-check .mzia-nameplate{display:none}
 @media (max-width:900px){.mzia-nameplate{padding:7px 12px 7px 9px;gap:9px}.mzia-nameplate-text small,.mzia-nameplate-orb{display:none}.mzia-arch i:nth-child(n+3){display:none}}
 @media (prefers-reduced-motion:reduce){.mzia-arch::before,.mzia-arch i,.mzia-nameplate-orb,.mzia-bars i{animation:none!important}.mzia-halo,.mzia-arch{transition:none}}
+
+/* The arch backdrop and name plate belong to the full interview stage only. The small round
+   avatars (landing badge, report header, dashboard greeting, pre-interview check) stay clean. */
+.mzia-avatar>.mzia-arch,.mzia-avatar>.mzia-nameplate{display:none}
+.mzia-stage .mzia-avatar>.mzia-arch{display:block}
+.mzia-stage .mzia-avatar>.mzia-nameplate{display:flex}
