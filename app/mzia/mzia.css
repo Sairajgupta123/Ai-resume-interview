@@ -260,3 +260,19 @@
 .mzia-avatar>.mzia-arch,.mzia-avatar>.mzia-nameplate{display:none}
 .mzia-stage .mzia-avatar>.mzia-arch{display:block}
 .mzia-stage .mzia-avatar>.mzia-nameplate{display:flex}
+
+/* interview room polish */
+.mzia-room{animation:mz-fade .4s ease-out both}
+@keyframes mz-fade{from{opacity:0}to{opacity:1}}
+.mzia-top{background:linear-gradient(180deg,rgba(10,15,31,.55),transparent)}
+.mzia-progress-bar{height:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.mzia-progress-bar span{box-shadow:0 0 12px rgba(141,187,220,.6)}
+.mzia-self{transition:transform .25s,border-color .25s}.mzia-self:hover{transform:scale(1.04);border-color:rgba(141,187,220,.6)}
+.mzia-ctl,.mzia-primary,.mzia-exit,.mzia-mic{transition:transform .15s,background .15s,box-shadow .15s,border-color .15s}
+.mzia-ctl:hover:not(:disabled),.mzia-exit:hover{transform:translateY(-1px)}
+.mzia-ctl:active:not(:disabled),.mzia-primary:active:not(:disabled){transform:scale(.97)}
+.mzia-primary:hover:not(:disabled){box-shadow:0 12px 28px rgba(154,166,255,.5);transform:translateY(-1px)}
+.mzia-answer:focus-within{border-color:rgba(141,187,220,.55);box-shadow:0 0 0 3px rgba(141,187,220,.18),0 10px 30px rgba(4,8,24,.28)}
+.mzia-room textarea{caret-color:var(--mz-accent)}
+.mzia-subtitle{transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){.mzia-room{animation:none}.mzia-self,.mzia-ctl,.mzia-primary,.mzia-exit,.mzia-mic,.mzia-subtitle{transition:none}}

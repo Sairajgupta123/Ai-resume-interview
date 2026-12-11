@@ -87,3 +87,21 @@ body{background:radial-gradient(900px 520px at 8% -6%,#dfe6ff 0%,transparent 60%
 .report-actions .primary-btn{background:linear-gradient(135deg,#2c4a78,#5b63d6 60%,#8a6be0);border:0;box-shadow:0 10px 24px #5b63d640}
 @media print{.report-top{background:#fff;box-shadow:none}.report-hello .mzia-avatar{display:none}.report-top h1,.report-top h1 em,.score-card strong,.recommend-card strong{color:#111;-webkit-text-fill-color:#111;background:none}}
 @media (prefers-reduced-motion:reduce){.score-card,.recommend-card,.score-track span{transition:none}}
+
+/* landing polish */
+.topbar{position:sticky;top:0;z-index:30;background:#f7f8fcd9;backdrop-filter:saturate(1.4) blur(10px)}
+.setup-layout{animation:lp-rise .5s ease-out both}
+@keyframes lp-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.intro h1 em{background:linear-gradient(90deg,#1f3f58,#4f81af 70%,#8dbbdc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.setup-panel,.mode-card,.side-card,.panel{transition:box-shadow .2s,transform .2s,border-color .2s}
+.setup-panel:hover,.side-card:hover{box-shadow:0 18px 44px #2a3f7a14}
+.mode-card:hover{transform:translateY(-2px);border-color:#4f81af;box-shadow:0 12px 28px #2a3f7a18}
+.feature-icon{transition:transform .2s}.feature-row>*:hover .feature-icon{transform:scale(1.08)}
+.primary-btn{transition:transform .15s,box-shadow .15s,background .15s}
+.primary-btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 26px #1f3f5838}
+.primary-btn:active:not(:disabled){transform:none;box-shadow:none}
+.outline-btn{transition:background .15s,border-color .15s}.outline-btn:hover:not(:disabled){background:#e9eff5;border-color:#4f81af}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #4f81af;outline-offset:2px}
+.setup-panel input:focus,.setup-panel textarea:focus,.setup-panel select:focus{border-color:#4f81af;box-shadow:0 0 0 3px #4f81af26;outline:none}
+@media (max-width:760px){.shell{padding:0 18px}.setup-layout{gap:32px;padding:32px 0 40px}.intro{padding:12px 0 0}}
+@media (prefers-reduced-motion:reduce){.setup-layout{animation:none}.setup-panel,.mode-card,.side-card,.panel,.primary-btn,.feature-icon{transition:none}}
