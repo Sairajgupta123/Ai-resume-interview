@@ -119,6 +119,29 @@
 .stu-bar i.hi{background:#43b581}.stu-bar i.mid{background:#e9b44c}.stu-bar i.lo{background:#e57373}
 .stu-footer-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 
+/* polish */
+.stu{background:radial-gradient(900px 380px at 85% -80px,#dce9f7 0,transparent 70%),var(--paper);background-repeat:no-repeat}
+.stu-top{position:sticky;top:0;z-index:20;background:#ffffffd9;backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line),0 6px 20px #2a3f7a08}
+.stu-top nav a{transition:background .15s,color .15s}.stu-top nav a:hover{background:var(--s-blue-soft);color:var(--s-blue)!important}
+.stu-main{animation:stu-rise .35s ease-out both}
+@keyframes stu-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stu-card{transition:box-shadow .2s,transform .2s,border-color .2s}
+.stu-card:hover{box-shadow:0 14px 34px #2a3f7a1a;border-color:var(--line-strong)}
+.stu-btn{box-shadow:0 4px 12px #2a3f7a22}.stu-btn:active:not(:disabled){transform:translateY(0);box-shadow:none}
+.stu-btn-soft{box-shadow:none}
+.stu-stat{position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.stu-stat::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(var(--s-blue),#6aa3d8)}
+.stu-stat:hover{transform:translateY(-2px);box-shadow:0 10px 24px #2a3f7a14}
+.stu-row{border-radius:10px;padding:12px 10px;margin:0 -10px;transition:background .15s}
+.stu-row:hover{background:var(--s-blue-soft)}
+.stu-ring{box-shadow:0 10px 28px #2a3f7a1f,inset 0 0 0 4px #fff}
+.stu-bar i{transition:width .6s ease}
+.stu-q{transition:box-shadow .2s}.stu-q[open]{box-shadow:0 8px 22px #2a3f7a12;border-color:var(--line-strong)}
+.stu-auth{background:radial-gradient(700px 400px at 50% -100px,#dce9f7 0,transparent 70%),var(--paper)}
+.stu-field input:focus,.stu-field textarea:focus,.stu-field select:focus,.stu-auth input:focus{border-color:var(--s-blue);box-shadow:0 0 0 3px #2f6aa326;outline:none}
+@media (prefers-reduced-motion:reduce){.stu-main{animation:none}.stu-card,.stu-stat,.stu-row,.stu-bar i{transition:none}}
+@media print{.stu-top{position:static}}
+
 @media (max-width:760px){
   .stu-top{flex-wrap:wrap;gap:10px}.stu-top nav{order:3;width:100%}.stu-user span{display:none}
   .stu-stats,.stu-tiles{grid-template-columns:1fr 1fr}.stu-two{grid-template-columns:1fr}
