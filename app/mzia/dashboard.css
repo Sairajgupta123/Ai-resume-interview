@@ -144,3 +144,31 @@
 .login-card input:focus{outline:none;border-color:#9aa6ff;box-shadow:0 0 0 4px #9aa6ff26}
 
 @media (prefers-reduced-motion:reduce){.metric,.analytics-kpi,.primary-link,.view-btn{transition:none}}
+
+/* employer dashboard polish */
+.dashboard-header{position:sticky;top:0;z-index:30;background:#f7f8fcd9;backdrop-filter:saturate(1.4) blur(10px)}
+.dashboard-shell{animation:db-rise .4s ease-out both}
+@keyframes db-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dashboard-title h1 em{background:linear-gradient(90deg,#1f3f58,#4f81af 70%,#8dbbdc);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.primary-link{box-shadow:0 6px 16px #1f3f5830;transition:transform .15s,box-shadow .15s,background .15s}
+.primary-link:hover{background:var(--green-hover);transform:translateY(-1px);box-shadow:0 10px 22px #1f3f5840}
+.metric,.analytics-card,.analytics-kpi,.dashboard-table-card,.audit-card,.new-interview-card{transition:box-shadow .2s,transform .2s,border-color .2s}
+.metric{position:relative;overflow:hidden}
+.metric::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#1f3f58,#8dbbdc)}
+.metric:hover,.analytics-kpi:hover{transform:translateY(-2px);box-shadow:0 12px 26px #2a3f7a14}
+.analytics-card:hover,.dashboard-table-card:hover{box-shadow:0 14px 34px #2a3f7a12}
+.search-input{transition:border-color .15s,box-shadow .15s}
+.search-input:focus{border-color:#4f81af;box-shadow:0 0 0 3px #4f81af26;outline:none}
+tbody tr{transition:background .15s}tbody tr:hover{background:#f2f6fa}
+.view-btn{transition:background .15s,border-color .15s,transform .15s}.view-btn:hover{transform:translateY(-1px);border-color:#4f81af}
+.status-chip{letter-spacing:.2px}
+.trend-track,.decision-track{overflow:hidden}.trend-track span,.decision-track span{transition:width .6s ease}
+.detail-backdrop{backdrop-filter:blur(3px)}
+.detail-drawer{animation:db-slide .28s ease-out both;box-shadow:-20px 0 50px #0a0f1f33}
+@keyframes db-slide{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+.drawer-close{transition:background .15s,transform .15s}.drawer-close:hover{transform:rotate(90deg)}
+.login-card{box-shadow:0 24px 60px #2a3f7a1f}
+.login-shell{background:radial-gradient(700px 400px at 50% -100px,#dce9f7 0,transparent 70%),var(--paper)}
+.dashboard-shell button:focus-visible,.dashboard-shell a:focus-visible,.login-card input:focus-visible{outline:2px solid #4f81af;outline-offset:2px}
+@media (max-width:760px){.dashboard-shell{padding:0 18px}.dashboard-title{flex-direction:column;align-items:flex-start;gap:14px;padding:32px 0 20px}.dashboard-title h1{font-size:34px}.metric-row{grid-template-columns:1fr}.search-input{min-width:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.dashboard-shell,.detail-drawer{animation:none}.metric,.analytics-card,.analytics-kpi,.dashboard-table-card,.audit-card,.new-interview-card,.primary-link,.view-btn,.drawer-close,.trend-track span,.decision-track span,tbody tr{transition:none}}
