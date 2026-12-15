@@ -105,3 +105,15 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .setup-panel input:focus,.setup-panel textarea:focus,.setup-panel select:focus{border-color:#4f81af;box-shadow:0 0 0 3px #4f81af26;outline:none}
 @media (max-width:760px){.shell{padding:0 18px}.setup-layout{gap:32px;padding:32px 0 40px}.intro{padding:12px 0 0}}
 @media (prefers-reduced-motion:reduce){.setup-layout{animation:none}.setup-panel,.mode-card,.side-card,.panel,.primary-btn,.feature-icon{transition:none}}
+
+/* global polish: selection, scrollbars, smooth scroll, tap feedback */
+html{scroll-behavior:smooth}
+::selection{background:#8dbbdc66;color:#12293b}
+*{scrollbar-width:thin;scrollbar-color:#b9c4d6 transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#c3cddd;border-radius:99px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:#9fb0c8;background-clip:content-box;border:2px solid transparent}
+button:not(:disabled),a{-webkit-tap-highlight-color:transparent}
+button:not(:disabled):active{transform:scale(.97)}
+button:disabled{cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:not(:disabled):active{transform:none}}
