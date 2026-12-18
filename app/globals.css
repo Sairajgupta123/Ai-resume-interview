@@ -117,3 +117,52 @@ button:not(:disabled),a{-webkit-tap-highlight-color:transparent}
 button:not(:disabled):active{transform:scale(.97)}
 button:disabled{cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:not(:disabled):active{transform:none}}
+
+/* ---- UI enhancements batch ---- */
+/* 1. consistent keyboard focus ring */
+:where(button,a,input,textarea,summary,select):focus-visible{outline:2px solid #4f81af;outline-offset:2px;border-radius:8px}
+/* 2. chat messages slide in */
+.message{animation:msg-in .32s ease-out both}
+@keyframes msg-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* 3. typing indicator bounce */
+.typing span{animation:typing-bounce 1s infinite ease-in-out}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes typing-bounce{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-4px);opacity:1}}
+/* 4. score bars grow on load */
+.score-track span,.progress-bar span{transform-origin:left;animation:bar-grow .8s cubic-bezier(.2,.8,.2,1) both}
+.progress-bar span{transform-origin:bottom;animation-name:bar-rise}
+@keyframes bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bar-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* 5. cards lift on hover */
+.score-card,.recommend-card,.report-card,.side-card{transition:transform .2s,box-shadow .2s}
+.score-card:hover,.recommend-card:hover{transform:translateY(-3px);box-shadow:0 28px 60px #2a3f7a1f}
+/* 6. mode cards */
+.mode-card{transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}
+.mode-card:hover{border-color:#9aa6ff;transform:translateY(-1px);box-shadow:0 8px 20px #2a3f7a14}
+.mode-card.selected{box-shadow:0 0 0 3px #9aa6ff26}
+/* 7. primary button gradient and glow */
+.primary-btn,.send-btn{background:linear-gradient(135deg,#1f3f58,#35618a);box-shadow:0 8px 20px #1f3f5833;transition:transform .15s,box-shadow .2s,filter .2s}
+.primary-btn:hover:not(:disabled),.send-btn:hover:not(:disabled){background:linear-gradient(135deg,#1f3f58,#35618a);filter:brightness(1.1);box-shadow:0 12px 26px #1f3f5844}
+/* 8. recording button pulse */
+.record-btn.recording{animation:rec-pulse 1.4s infinite}
+@keyframes rec-pulse{0%{box-shadow:0 0 0 0 #a3443d66}70%{box-shadow:0 0 0 10px #a3443d00}100%{box-shadow:0 0 0 0 #a3443d00}}
+/* 9. chat bubbles softer shadow */
+.message-body p{box-shadow:0 4px 14px #2a3f7a0d}
+.user-message .message-body p{background:linear-gradient(135deg,#e9eff5,#e4e8ff)}
+/* 10. answer box focus glow */
+.answer-box{transition:border-color .2s,box-shadow .2s}.answer-box:focus-within{border-color:#9aa6ff;box-shadow:0 0 0 4px #9aa6ff26}
+/* 11. tool and outline buttons hover */
+.tool-btn{transition:background .15s,border-color .15s,transform .15s}.tool-btn:hover{background:#f3f4ff;border-color:#b9c0f5;transform:translateY(-1px)}
+/* 12. achievements and timeline */
+.achievement{transition:transform .2s,box-shadow .2s,opacity .2s}.achievement:hover{opacity:1;transform:translateY(-2px);box-shadow:0 8px 18px #2a3f7a14}
+.timeline-item.current i{animation:tl-pulse 1.8s infinite}
+@keyframes tl-pulse{0%,100%{box-shadow:0 0 0 3px #e7edf3}50%{box-shadow:0 0 0 6px #e7edf399}}
+/* 13. error box shake */
+.error-box{animation:err-shake .35s ease-out}
+@keyframes err-shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+/* 14. report page entrance */
+.report-layout,.setup-layout,.interview-layout{animation:page-in .4s ease-out both}
+@keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 15. coach items and skill rows */
+.coach-item,.skill-row,.timeline-row{transition:background .15s}.coach-item:hover,.skill-row:hover,.timeline-row:hover{background:#f6f8ff}
+.coach-item summary:hover{color:var(--green)}
+@media (prefers-reduced-motion:reduce){.message,.typing span,.score-track span,.progress-bar span,.record-btn.recording,.timeline-item.current i,.error-box,.report-layout,.setup-layout,.interview-layout{animation:none}.score-card,.recommend-card,.mode-card,.tool-btn,.achievement{transition:none}}
