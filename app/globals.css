@@ -181,3 +181,17 @@ button:disabled{cursor:not-allowed}
 .conversation{scroll-behavior:smooth;mask-image:linear-gradient(transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
 .improved-answer{border-left:3px solid #8dbbdc;background:linear-gradient(90deg,#e9eff5,#f4f7fb)}
 @media (prefers-reduced-motion:reduce){.brand-mark,.brand-logo,.status-chip,.timeline-flags em,.step-pill,.video-wrap{transition:none}.conversation{scroll-behavior:auto}}
+
+/* ---- UI enhancements batch 3 ---- */
+/* 1. inputs: subtle hover border */
+.form-grid input:hover:not(:focus),.form-grid textarea:hover:not(:focus),.practice-custom input:hover:not(:focus){border-color:#c3cbea}
+/* 2. checkbox consent row highlight */
+.consent{padding:10px 12px;border-radius:12px;transition:background .15s}.consent:hover{background:#f1f3ff}
+/* 3. dimension rows and bullets hover */
+.dimension-row,.bullet,.feedback-row{transition:background .15s,padding-left .15s}.dimension-row:hover,.bullet:hover,.feedback-row:hover{background:#f6f8ff;padding-left:8px}
+/* 4. readiness and hint panels accent */
+.readiness-card,.hint-panel{position:relative;overflow:hidden;box-shadow:0 8px 22px #2a3f7a0f}.readiness-card::before,.hint-panel::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#8dbbdc,#9aa6ff)}
+/* 5. fairness note and score numbers */
+.fairness-note{border:1px solid #dde6ef;background:linear-gradient(145deg,#edf2f6,#f3f1ff)}
+.score-card strong{background:linear-gradient(135deg,#1f3f58,#4f81af);-webkit-background-clip:text;background-clip:text;color:transparent}.score-card strong i{-webkit-text-fill-color:#86919b}
+@media (prefers-reduced-motion:reduce){.consent,.dimension-row,.bullet,.feedback-row{transition:none}}
