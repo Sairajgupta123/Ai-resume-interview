@@ -213,3 +213,5 @@ img{transition:opacity .3s}
 button:disabled{filter:saturate(.6)}
 
 .brand-tag{transition:color .2s}.brand:hover .brand-tag{color:#1f3f58}
+
+summary{list-style-position:inside;transition:color .15s}summary:hover{color:var(--green)}
