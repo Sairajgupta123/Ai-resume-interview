@@ -205,3 +205,5 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 input,textarea{caret-color:#4f81af}
 
 input[type=checkbox],input[type=radio]{accent-color:#1f3f58}
+
+img{transition:opacity .3s}
