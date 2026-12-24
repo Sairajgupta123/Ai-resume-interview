@@ -150,3 +150,24 @@
 }
 @media (prefers-reduced-motion:reduce){.stu-btn{transition:none}}
 @media print{.stu-top,.stu-footer-cta,.stu-actions{display:none}.stu-card{box-shadow:none}}
+
+/* ---- student UI enhancements batch ---- */
+.stu-card,.stu-tile,.stu-stat,.stu-row{transition:transform .2s,box-shadow .2s,border-color .2s}
+.stu-tile:hover,.stu-stat:hover{transform:translateY(-2px);box-shadow:0 12px 26px #2a3f7a14}
+.stu-row:hover{background:#f6f8ff}
+.stu-btn{transition:transform .15s,box-shadow .2s,filter .2s}.stu-btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}.stu-btn:active:not(:disabled){transform:scale(.97)}
+.stu-btn-soft:hover:not(:disabled){box-shadow:0 6px 14px #2a3f7a14}
+.stu-chip,.stu-pill{transition:transform .15s,box-shadow .15s}.stu-chip:hover,.stu-pill:hover{transform:translateY(-1px);box-shadow:0 4px 10px #2a3f7a1a}
+.stu-field input,.stu-field textarea,.stu-field select{transition:border-color .2s,box-shadow .2s}.stu-field input:focus,.stu-field textarea:focus,.stu-field select:focus{outline:none;border-color:#9aa6ff;box-shadow:0 0 0 4px #9aa6ff26}
+.stu-drop{transition:background .2s,border-color .2s,transform .2s}.stu-drop:hover{background:#f1f3ff;border-color:#9aa6ff;transform:translateY(-1px)}
+.stu-auth-card{animation:stu-pop .4s ease-out both}@keyframes stu-pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.stu-link{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s}.stu-link:hover{background-size:100% 1px}
+.stu-quote{border-left:3px solid #8dbbdc;transition:background .15s}.stu-quote:hover{background:#f6f8ff}
+.stu-q{transition:background .15s}.stu-q:hover{background:#fafbff}
+.stu-tabs button{transition:color .15s,background .15s,border-color .15s}
+.stu-error{animation:stu-shake .35s ease-out}@keyframes stu-shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.stu-ok{animation:stu-pop .3s ease-out both}
+.stu-empty{border-radius:16px;background:linear-gradient(145deg,#fff,#f4f6ff)}
+.stu-score-btn{transition:transform .15s,box-shadow .15s}.stu-score-btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px #2a3f7a1a}
+.stu-hero{animation:stu-pop .45s ease-out both}
+@media (prefers-reduced-motion:reduce){.stu-card,.stu-tile,.stu-stat,.stu-row,.stu-btn,.stu-chip,.stu-pill,.stu-drop,.stu-link,.stu-quote,.stu-q,.stu-score-btn{transition:none}.stu-auth-card,.stu-error,.stu-ok,.stu-hero{animation:none}}

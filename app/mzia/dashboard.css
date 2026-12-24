@@ -172,3 +172,10 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#f2f6fa}
 .dashboard-shell button:focus-visible,.dashboard-shell a:focus-visible,.login-card input:focus-visible{outline:2px solid #4f81af;outline-offset:2px}
 @media (max-width:760px){.dashboard-shell{padding:0 18px}.dashboard-title{flex-direction:column;align-items:flex-start;gap:14px;padding:32px 0 20px}.dashboard-title h1{font-size:34px}.metric-row{grid-template-columns:1fr}.search-input{min-width:0;width:100%}}
 @media (prefers-reduced-motion:reduce){.dashboard-shell,.detail-drawer{animation:none}.metric,.analytics-card,.analytics-kpi,.dashboard-table-card,.audit-card,.new-interview-card,.primary-link,.view-btn,.drawer-close,.trend-track span,.decision-track span,tbody tr{transition:none}}
+
+/* ---- dashboard enhancements batch ---- */
+.dashboard-table-card thead th{position:sticky;top:0;background:#fafbff;letter-spacing:.4px}
+.audit-card li,.audit-row{transition:background .15s}.audit-card li:hover,.audit-row:hover{background:#f6f8ff}
+.detail-drawer{scrollbar-width:thin}
+.status-chip{transition:transform .15s}.status-chip:hover{transform:translateY(-1px)}
+.analytics-kpi strong,.metric strong{background:linear-gradient(135deg,#1f3f58,#4f81af);-webkit-background-clip:text;background-clip:text;color:transparent}
