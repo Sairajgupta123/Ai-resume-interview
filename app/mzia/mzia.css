@@ -276,3 +276,13 @@
 .mzia-room textarea{caret-color:var(--mz-accent)}
 .mzia-subtitle{transition:opacity .25s}
 @media (prefers-reduced-motion:reduce){.mzia-room{animation:none}.mzia-self,.mzia-ctl,.mzia-primary,.mzia-exit,.mzia-mic,.mzia-subtitle{transition:none}}
+
+/* ---- interview room enhancements batch ---- */
+.mzia-top{border-bottom:1px solid #ffffff0f;background:linear-gradient(180deg,#ffffff0a,transparent)}
+.mzia-ctl,.mzia-primary,.mzia-exit{transition:transform .15s,box-shadow .2s,background .2s,filter .2s}
+.mzia-ctl:hover,.mzia-primary:hover,.mzia-exit:hover{transform:translateY(-1px);filter:brightness(1.1);box-shadow:0 8px 20px #0a0f1f55}
+.mzia-ctl:active,.mzia-primary:active,.mzia-exit:active{transform:scale(.96)}
+.mzia-subtitle{text-shadow:0 2px 10px #0a0f1faa;backdrop-filter:blur(6px)}
+.mzia-self{box-shadow:0 10px 30px #0a0f1f66,0 0 0 1px #ffffff1f;transition:box-shadow .2s,transform .2s}.mzia-self:hover{transform:scale(1.02);box-shadow:0 14px 36px #0a0f1f80,0 0 0 1px #8dbbdc66}
+.mzia-room ::-webkit-scrollbar-thumb{background:#ffffff33;background-clip:content-box}
+@media (prefers-reduced-motion:reduce){.mzia-ctl,.mzia-primary,.mzia-exit,.mzia-self{transition:none}}
