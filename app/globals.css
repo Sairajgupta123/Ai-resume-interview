@@ -211,3 +211,5 @@ img{transition:opacity .3s}
 .avatar:focus-visible{box-shadow:0 0 0 4px #9aa6ff40}
 
 button:disabled{filter:saturate(.6)}
+
+.brand-tag{transition:color .2s}.brand:hover .brand-tag{color:#1f3f58}
