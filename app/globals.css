@@ -203,3 +203,5 @@ p{text-wrap:pretty}
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 
 input,textarea{caret-color:#4f81af}
+
+input[type=checkbox],input[type=radio]{accent-color:#1f3f58}
