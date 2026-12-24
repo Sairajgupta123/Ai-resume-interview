@@ -209,3 +209,5 @@ input[type=checkbox],input[type=radio]{accent-color:#1f3f58}
 img{transition:opacity .3s}
 
 .avatar:focus-visible{box-shadow:0 0 0 4px #9aa6ff40}
+
+button:disabled{filter:saturate(.6)}
