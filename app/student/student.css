@@ -175,3 +175,5 @@
 .stu-card:hover{border-color:#cfd6ee}
 
 .stu-score-btn:focus-visible{outline:2px solid #4f81af;outline-offset:2px}
+
+.stu-tabs button:hover{color:#1f3f58}
