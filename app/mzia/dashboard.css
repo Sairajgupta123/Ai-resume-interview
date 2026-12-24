@@ -181,3 +181,5 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#f2f6fa}
 .analytics-kpi strong,.metric strong{background:linear-gradient(135deg,#1f3f58,#4f81af);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 tbody tr:focus-within{background:#eaf1f8}
+
+.metric strong,.analytics-kpi strong{font-variant-numeric:tabular-nums}
