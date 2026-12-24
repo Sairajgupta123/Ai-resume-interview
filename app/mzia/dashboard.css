@@ -179,3 +179,5 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#f2f6fa}
 .detail-drawer{scrollbar-width:thin}
 .status-chip{transition:transform .15s}.status-chip:hover{transform:translateY(-1px)}
 .analytics-kpi strong,.metric strong{background:linear-gradient(135deg,#1f3f58,#4f81af);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+tbody tr:focus-within{background:#eaf1f8}
