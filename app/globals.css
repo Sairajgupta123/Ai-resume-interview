@@ -195,3 +195,5 @@ button:disabled{cursor:not-allowed}
 .fairness-note{border:1px solid #dde6ef;background:linear-gradient(145deg,#edf2f6,#f3f1ff)}
 .score-card strong{background:linear-gradient(135deg,#1f3f58,#4f81af);-webkit-background-clip:text;background-clip:text;color:transparent}.score-card strong i{-webkit-text-fill-color:#86919b}
 @media (prefers-reduced-motion:reduce){.consent,.dimension-row,.bullet,.feedback-row{transition:none}}
+
+h1,h2,h3{text-wrap:balance}
