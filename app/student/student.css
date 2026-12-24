@@ -173,3 +173,5 @@
 @media (prefers-reduced-motion:reduce){.stu-card,.stu-tile,.stu-stat,.stu-row,.stu-btn,.stu-chip,.stu-pill,.stu-drop,.stu-link,.stu-quote,.stu-q,.stu-score-btn{transition:none}.stu-auth-card,.stu-error,.stu-ok,.stu-hero{animation:none}}
 
 .stu-card:hover{border-color:#cfd6ee}
+
+.stu-score-btn:focus-visible{outline:2px solid #4f81af;outline-offset:2px}
