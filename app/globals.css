@@ -197,3 +197,5 @@ button:disabled{cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){.consent,.dimension-row,.bullet,.feedback-row{transition:none}}
 
 h1,h2,h3{text-wrap:balance}
+
+p{text-wrap:pretty}
