@@ -171,3 +171,5 @@
 .stu-score-btn{transition:transform .15s,box-shadow .15s}.stu-score-btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px #2a3f7a1a}
 .stu-hero{animation:stu-pop .45s ease-out both}
 @media (prefers-reduced-motion:reduce){.stu-card,.stu-tile,.stu-stat,.stu-row,.stu-btn,.stu-chip,.stu-pill,.stu-drop,.stu-link,.stu-quote,.stu-q,.stu-score-btn{transition:none}.stu-auth-card,.stu-error,.stu-ok,.stu-hero{animation:none}}
+
+.stu-card:hover{border-color:#cfd6ee}
