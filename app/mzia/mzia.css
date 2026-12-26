@@ -291,3 +291,4 @@
 
 .mzia-ctl:focus-visible,.mzia-primary:focus-visible,.mzia-exit:focus-visible{outline:2px solid #8dbbdc;outline-offset:3px}
 .mzia-mic:active:not(:disabled){transform:scale(.97)}
+.mzia-ctl:active:not(:disabled),.mzia-primary:active:not(:disabled){transform:translateY(0);filter:brightness(.97)}
