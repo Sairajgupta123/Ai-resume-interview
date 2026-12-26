@@ -290,3 +290,4 @@
 .mzia-progress i,.mzia-progress span{transition:width .5s ease}
 
 .mzia-ctl:focus-visible,.mzia-primary:focus-visible,.mzia-exit:focus-visible{outline:2px solid #8dbbdc;outline-offset:3px}
+.mzia-mic:active:not(:disabled){transform:scale(.97)}
